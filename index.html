@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trae Solo 开发教程</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Trae Solo 开发教程</h1>
+            <p>用 Python 学习 Trae Solo 的使用</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#intro">介绍</a></li>
+                <li><a href="#setup">环境搭建</a></li>
+                <li><a href="#basic">基本使用</a></li>
+                <li><a href="#advanced">高级功能</a></li>
+                <li><a href="#examples">示例代码</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section id="intro">
+                <h2>什么是 Trae Solo？</h2>
+                <p>Trae Solo 是一个强大的代码助手，可以帮助开发者完成各种编程任务，包括代码生成、bug修复、代码解释等。本教程将通过 Python 示例，详细讲解 Trae Solo 的使用方法。</p>
+                
+                <div class="tip">
+                    <h3>💡 提示</h3>
+                    <p>Trae Solo 可以帮助你快速完成各种编程任务，节省开发时间，提高代码质量。</p>
+                </div>
+                
+                <h3>Trae Solo 的主要功能</h3>
+                <ul>
+                    <li>代码生成：根据需求生成各种编程语言的代码</li>
+                    <li>bug修复：帮助识别和修复代码中的错误</li>
+                    <li>代码解释：解释复杂代码的功能和工作原理</li>
+                    <li>代码优化：优化现有代码，提高性能和可读性</li>
+                    <li>学习助手：帮助学习新的编程语言和技术</li>
+                </ul>
+            </section>
+            
+            <section id="setup">
+                <h2>环境搭建</h2>
+                <p>在开始使用 Trae Solo 之前，我们需要搭建好 Python 开发环境。</p>
+                
+                <div class="step">
+                    <h3>步骤 1：安装 Python</h3>
+                    <p>首先，我们需要安装 Python。你可以从 <a href="https://www.python.org/" target="_blank" style="color: #f1c40f;">Python 官方网站</a> 下载最新版本的 Python。</p>
+                    <p>安装完成后，你可以在命令行中运行以下命令来验证 Python 是否安装成功：</p>
+                    <div class="code-block">
+                        <pre><code>python --version</code></pre>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <h3>步骤 2：安装代码编辑器</h3>
+                    <p>推荐使用以下代码编辑器之一：</p>
+                    <ul>
+                        <li><a href="https://code.visualstudio.com/" target="_blank" style="color: #f1c40f;">Visual Studio Code</a>：轻量级、功能强大的代码编辑器</li>
+                        <li><a href="https://www.jetbrains.com/pycharm/" target="_blank" style="color: #f1c40f;">PyCharm</a>：专业的 Python IDE</li>
+                        <li><a href="https://sublimetext.com/" target="_blank" style="color: #f1c40f;">Sublime Text</a>：简洁、快速的代码编辑器</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h3>步骤 3：准备工作目录</h3>
+                    <p>创建一个用于存放我们示例代码的目录：</p>
+                    <div class="code-block">
+                        <pre><code>mkdir trae-solo-tutorial
+cd trae-solo-tutorial</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="basic">
+                <h2>基本使用</h2>
+                <p>让我们从 Trae Solo 的基本使用开始学习。</p>
+                
+                <h3>示例 1：生成简单的 Python 脚本</h3>
+                <p>假设我们需要一个简单的 Python 脚本来计算两个数的和，我们可以这样请求 Trae Solo：</p>
+                
+                <div class="example-card">
+                    <h3>请求示例</h3>
+                    <div class="code-block">
+                        <pre><code>请帮我生成一个 Python 脚本，用于计算两个数的和。</code></pre>
+                    </div>
+                    
+                    <h3>生成的代码</h3>
+                    <div class="code-block">
+                        <pre><code>def add_numbers(a, b):
+    """
+    计算两个数的和
+    
+    Args:
+        a: 第一个数
+        b: 第二个数
+    
+    Returns:
+        两个数的和
+    """
+    return a + b
+
+# 测试函数
+num1 = 5
+num2 = 3
+result = add_numbers(num1, num2)
+print(f"{num1} + {num2} = {result}")</code></pre>
+                    </div>
+                </div>
+                
+                <h3>示例 2：解释代码</h3>
+                <p>如果我们遇到一段不理解的代码，可以请求 Trae Solo 解释：</p>
+                
+                <div class="example-card">
+                    <h3>请求示例</h3>
+                    <div class="code-block">
+                        <pre><code>请解释以下 Python 代码的功能：
+
+def fibonacci(n):
+    if n <= 0:
+        return []
+    elif n == 1:
+        return [0]
+    elif n == 2:
+        return [0, 1]
+    else:
+        fib = [0, 1]
+        for i in range(2, n):
+            fib.append(fib[i-1] + fib[i-2])
+        return fib</code></pre>
+                    </div>
+                    
+                    <h3>解释结果</h3>
+                    <p>这段代码定义了一个名为 <code>fibonacci</code> 的函数，用于生成斐波那契数列的前 <code>n</code> 项。</p>
+                    <ul>
+                        <li>如果 <code>n</code> 小于等于 0，返回空列表</li>
+                        <li>如果 <code>n</code> 等于 1，返回只包含 0 的列表</li>
+                        <li>如果 <code>n</code> 等于 2，返回包含 0 和 1 的列表</li>
+                        <li>否则，生成前 <code>n</code> 项斐波那契数列</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <section id="advanced">
+                <h2>高级功能</h2>
+                <p>了解 Trae Solo 的高级功能，提升开发效率。</p>
+                
+                <h3>示例 3：修复代码 bug</h3>
+                <p>假设我们有一段有 bug 的代码，我们可以请求 Trae Solo 帮助修复：</p>
+                
+                <div class="example-card">
+                    <h3>请求示例</h3>
+                    <div class="code-block">
+                        <pre><code>请帮我修复以下 Python 代码中的 bug：
+
+def divide_numbers(a, b):
+    result = a / b
+    return result
+
+# 测试函数
+print(divide_numbers(10, 0))</code></pre>
+                    </div>
+                    
+                    <h3>修复后的代码</h3>
+                    <div class="code-block">
+                        <pre><code>def divide_numbers(a, b):
+    """
+    计算两个数的商
+    
+    Args:
+        a: 被除数
+        b: 除数
+    
+    Returns:
+        两个数的商
+    
+    Raises:
+        ZeroDivisionError: 如果除数为 0
+    """
+    if b == 0:
+        raise ZeroDivisionError("除数不能为 0")
+    result = a / b
+    return result
+
+# 测试函数
+try:
+    print(divide_numbers(10, 0))
+except ZeroDivisionError as e:
+    print(f"错误：{e}")</code></pre>
+                    </div>
+                </div>
+                
+                <h3>示例 4：优化代码</h3>
+                <p>我们可以请求 Trae Solo 帮助优化现有代码：</p>
+                
+                <div class="example-card">
+                    <h3>请求示例</h3>
+                    <div class="code-block">
+                        <pre><code>请帮我优化以下 Python 代码：
+
+def find_max(numbers):
+    max_num = numbers[0]
+    for num in numbers:
+        if num > max_num:
+            max_num = num
+    return max_num
+
+# 测试函数
+numbers = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
+print(find_max(numbers))</code></pre>
+                    </div>
+                    
+                    <h3>优化后的代码</h3>
+                    <div class="code-block">
+                        <pre><code>def find_max(numbers):
+    """
+    查找列表中的最大值
+    
+    Args:
+        numbers: 数字列表
+    
+    Returns:
+        列表中的最大值
+    
+    Raises:
+        ValueError: 如果列表为空
+    """
+    if not numbers:
+        raise ValueError("列表不能为空")
+    return max(numbers)
+
+# 测试函数
+numbers = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
+print(find_max(numbers))</code></pre>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="examples">
+                <h2>示例代码</h2>
+                <p>通过实际示例代码，学习 Trae Solo 的应用。</p>
+                
+                <h3>示例 5：创建一个简单的 Web 服务器</h3>
+                <div class="example-card">
+                    <h3>请求示例</h3>
+                    <div class="code-block">
+                        <pre><code>请帮我创建一个简单的 Python Web 服务器，用于展示静态 HTML 页面。</code></pre>
+                    </div>
+                    
+                    <h3>生成的代码</h3>
+                    <div class="code-block">
+                        <pre><code>#!/usr/bin/env python3
+"""
+简单的 Python Web 服务器
+"""
+
+import http.server
+import socketserver
+import os
+
+# 服务器配置
+PORT = 8000
+DIRECTORY = "public"
+
+class MyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=DIRECTORY, **kwargs)
+
+# 创建 public 目录（如果不存在）
+if not os.path.exists(DIRECTORY):
+    os.makedirs(DIRECTORY)
+    # 创建一个简单的 HTML 页面
+    with open(os.path.join(DIRECTORY, "index.html"), "w") as f:
+        f.write("""
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单 Web 服务器</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>欢迎使用 Trae Solo 生成的 Web 服务器！</h1>
+    <p>这是一个简单的静态网站，由 Python 内置的 http.server 模块提供服务。</p>
+</body>
+</html>
+        """)
+
+# 启动服务器
+with socketserver.TCPServer(("", PORT), MyHTTPRequestHandler) as httpd:
+    print(f"服务器正在运行，访问地址：http://localhost:{PORT}")
+    print(f"静态文件目录：{os.path.abspath(DIRECTORY)}")
+    print("按 Ctrl+C 停止服务器")
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        print("\n服务器已停止")
+        httpd.server_close()</code></pre>
+                    </div>
+                </div>
+                
+                <h3>示例 6：数据分析示例</h3>
+                <div class="example-card">
+                    <h3>请求示例</h3>
+                    <div class="code-block">
+                        <pre><code>请帮我生成一个 Python 脚本，用于分析 CSV 文件中的数据，包括计算平均值、中位数和标准差。</code></pre>
+                    </div>
+                    
+                    <h3>生成的代码</h3>
+                    <div class="code-block">
+                        <pre><code>#!/usr/bin/env python3
+"""
+CSV 数据分析脚本
+"""
+
+import csv
+import statistics
+import argparse
+
+def analyze_csv(file_path, column_name):
+    """
+    分析 CSV 文件中的指定列数据
+    
+    Args:
+        file_path: CSV 文件路径
+        column_name: 要分析的列名
+    
+    Returns:
+        包含统计信息的字典
+    """
+    data = []
+    
+    with open(file_path, 'r', newline='', encoding='utf-8') as csvfile:
+        reader = csv.DictReader(csvfile)
+        
+        # 检查列名是否存在
+        if column_name not in reader.fieldnames:
+            raise ValueError(f"列 '{column_name}' 不存在于文件中")
+        
+        # 读取数据
+        for row in reader:
+            try:
+                value = float(row[column_name])
+                data.append(value)
+            except ValueError:
+                # 跳过非数值数据
+                continue
+    
+    if not data:
+        raise ValueError(f"列 '{column_name}' 中没有有效的数值数据")
+    
+    # 计算统计信息
+    stats = {
+        '样本数量': len(data),
+        '平均值': statistics.mean(data),
+        '中位数': statistics.median(data),
+        '标准差': statistics.stdev(data) if len(data) > 1 else 0,
+        '最小值': min(data),
+        '最大值': max(data)
+    }
+    
+    return stats
+
+def main():
+    """
+    主函数
+    """
+    parser = argparse.ArgumentParser(description='分析 CSV 文件中的数据')
+    parser.add_argument('file', help='CSV 文件路径')
+    parser.add_argument('column', help='要分析的列名')
+    
+    args = parser.parse_args()
+    
+    try:
+        stats = analyze_csv(args.file, args.column)
+        
+        # 打印结果
+        print("数据分析结果：")
+        print("=" * 30)
+        for key, value in stats.items():
+            print(f"{key}: {value:.2f}")
+            
+    except FileNotFoundError:
+        print(f"错误：文件 '{args.file}' 不存在")
+    except ValueError as e:
+        print(f"错误：{e}")
+    except Exception as e:
+        print(f"发生未知错误：{e}")
+
+if __name__ == "__main__":
+    main()</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2025 Trae Solo 开发教程</p>
+        </footer>
+        
+        <!-- 返回顶部按钮 -->
+        <button id="back-to-top" title="返回顶部">↑</button>
+    </div>
+    
+    <script>
+        // 代码块复制功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为每个代码块添加复制按钮
+            const codeBlocks = document.querySelectorAll('.code-block');
+            codeBlocks.forEach((block, index) => {
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn';
+                copyBtn.textContent = '复制代码';
+                copyBtn.addEventListener('click', () => {
+                    const code = block.querySelector('code').textContent;
+                    navigator.clipboard.writeText(code).then(() => {
+                        copyBtn.textContent = '已复制!';
+                        setTimeout(() => {
+                            copyBtn.textContent = '复制代码';
+                        }, 2000);
+                    });
+                });
+                block.appendChild(copyBtn);
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.style.display = 'block';
+                } else {
+                    backToTopBtn.style.display = 'none';
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 导航栏高亮
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
