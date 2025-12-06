@@ -14,15 +14,22 @@
         </header>
         
         <nav>
-            <ul>
-                <li><a href="#intro">介绍</a></li>
-                <li><a href="#setup">环境搭建</a></li>
-                <li><a href="#basic">基本使用</a></li>
-                <li><a href="#advanced">高级功能</a></li>
-                <li><a href="#agent">智能体配置</a></li>
-                <li><a href="#mcp">MCP功能</a></li>
-                <li><a href="#examples">示例代码</a></li>
-            </ul>
+            <div class="nav-container">
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#intro">介绍</a></li>
+                    <li><a href="#setup">环境搭建</a></li>
+                    <li><a href="#basic">基本使用</a></li>
+                    <li><a href="#advanced">高级功能</a></li>
+                    <li><a href="#agent">智能体配置</a></li>
+                    <li><a href="#mcp">MCP功能</a></li>
+                    <li><a href="#examples">示例代码</a></li>
+                </ul>
+            </div>
         </nav>
         
         <main>
@@ -1023,6 +1030,38 @@ DIRECTORY = "public"
 
         // 代码块复制功能
         document.addEventListener('DOMContentLoaded', function() {
+            // 导航栏切换功能
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    navToggle.classList.toggle('active');
+                });
+                
+                // 点击菜单项后关闭移动菜单
+                const navLinks = navMenu.querySelectorAll('a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth <= 768) {
+                            navMenu.classList.remove('active');
+                            navToggle.classList.remove('active');
+                        }
+                    });
+                });
+                
+                // 点击页面其他区域关闭菜单
+                document.addEventListener('click', function(event) {
+                    if (window.innerWidth <= 768 && 
+                        !navToggle.contains(event.target) && 
+                        !navMenu.contains(event.target)) {
+                        navMenu.classList.remove('active');
+                        navToggle.classList.remove('active');
+                    }
+                });
+            }
+            
             // 为每个代码块添加复制按钮
             const codeBlocks = document.querySelectorAll('.code-block');
             codeBlocks.forEach((block, index) => {
