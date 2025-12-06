@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trae Solo 开发教程</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pyodide/0.25.0/full/pyodide.js"></script>
 </head>
 <body>
     <div class="container">
@@ -53,6 +54,8 @@
                     <p>安装完成后，你可以在命令行中运行以下命令来验证 Python 是否安装成功：</p>
                     <div class="code-block">
                         <pre><code>python --version</code></pre>
+                        <button class="run-btn" data-code="print('Python版本检查')">运行代码</button>
+                        <div class="result-output"></div>
                     </div>
                 </div>
                 
@@ -109,6 +112,8 @@ num1 = 5
 num2 = 3
 result = add_numbers(num1, num2)
 print(f"{num1} + {num2} = {result}")</code></pre>
+                        <button class="run-btn" data-code="def add_numbers(a, b):\n    return a + b\n\nnum1 = 5\nnum2 = 3\nresult = add_numbers(num1, num2)\nprint(f'{num1} + {num2} = {result}')">运行代码</button>
+                        <div class="result-output"></div>
                     </div>
                 </div>
                 
@@ -142,6 +147,15 @@ def fibonacci(n):
                         <li>如果 <code>n</code> 等于 2，返回包含 0 和 1 的列表</li>
                         <li>否则，生成前 <code>n</code> 项斐波那契数列</li>
                     </ul>
+                    
+                    <div class="code-block">
+                        <pre><code># 测试斐波那契函数
+print("斐波那契数列测试：")
+for i in range(1, 7):
+    print(f"前{i}项: {fibonacci(i)}")</code></pre>
+                        <button class="run-btn" data-code="def fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        fib = [0, 1]\n        for i in range(2, n):\n            fib.append(fib[i-1] + fib[i-2])\n        return fib\n\nprint('斐波那契数列测试：')\nfor i in range(1, 7):\n    print(f'前{i}项: {fibonacci(i)}')">运行代码</button>
+                        <div class="result-output"></div>
+                    </div>
                 </div>
             </section>
             
@@ -191,6 +205,8 @@ try:
     print(divide_numbers(10, 0))
 except ZeroDivisionError as e:
     print(f"错误：{e}")</code></pre>
+                        <button class="run-btn" data-code="def divide_numbers(a, b):\n    if b == 0:\n        raise ZeroDivisionError('除数不能为 0')\n    result = a / b\n    return result\n\ntry:\n    print(divide_numbers(10, 0))\nexcept ZeroDivisionError as e:\n    print(f'错误：{e}')\n\n# 正常除法测试\nprint('正常除法测试：')\nprint(divide_numbers(10, 2))">运行代码</button>
+                        <div class="result-output"></div>
                     </div>
                 </div>
                 
@@ -236,6 +252,8 @@ print(find_max(numbers))</code></pre>
 # 测试函数
 numbers = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
 print(find_max(numbers))</code></pre>
+                        <button class="run-btn" data-code="def find_max(numbers):\n    if not numbers:\n        raise ValueError('列表不能为空')\n    return max(numbers)\n\n# 测试函数\nnumbers = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]\nprint(f'最大值: {find_max(numbers)}')\n\n# 空列表测试\ntry:\n    find_max([])\nexcept ValueError as e:\n    print(f'错误：{e}')">运行代码</button>
+                        <div class="result-output"></div>
                     </div>
                 </div>
             </section>
@@ -311,6 +329,8 @@ with socketserver.TCPServer(("", PORT), MyHTTPRequestHandler) as httpd:
     except KeyboardInterrupt:
         print("\n服务器已停止")
         httpd.server_close()</code></pre>
+                        <button class="run-btn" data-code="print('Web服务器代码演示：')\nprint('此代码需要本地环境运行，这里仅展示基本功能')\nprint('PORT = 8000')\nprint('DIRECTORY = \"public\"')\nprint('服务器启动命令: python -m http.server 8000')">运行代码</button>
+                        <div class="result-output"></div>
                     </div>
                 </div>
                 
@@ -404,6 +424,8 @@ def main():
 
 if __name__ == "__main__":
     main()</code></pre>
+                        <button class="run-btn" data-code="import statistics\n\n# 模拟数据分析功能\nprint('数据分析示例：')\nprint('=' * 30)\n\n# 模拟数据\ndata = [10, 20, 30, 40, 50, 15, 25, 35, 45, 55]\nprint(f'样本数据: {data}')\nprint(f'样本数量: {len(data)}')\nprint(f'平均值: {statistics.mean(data):.2f}')\nprint(f'中位数: {statistics.median(data):.2f}')\nprint(f'标准差: {statistics.stdev(data):.2f}')\nprint(f'最小值: {min(data)}')\nprint(f'最大值: {max(data)}')">运行代码</button>
+                        <div class="result-output"></div>
                     </div>
                 </div>
             </section>
@@ -418,6 +440,76 @@ if __name__ == "__main__":
     </div>
     
     <script>
+        // 代码执行器
+        class CodeExecutor {
+            constructor() {
+                this.pyodide = null;
+                this.isInitialized = false;
+                this.initPromise = this.initPyodide();
+            }
+
+            async initPyodide() {
+                try {
+                    console.log('正在初始化 Pyodide...');
+                    this.pyodide = await loadPyodide();
+                    await this.pyodide.loadPackage(['micropip']);
+                    this.isInitialized = true;
+                    console.log('Pyodide 初始化完成');
+                } catch (error) {
+                    console.error('Pyodide 初始化失败:', error);
+                    this.isInitialized = false;
+                }
+            }
+
+            async executePython(code) {
+                if (!this.isInitialized) {
+                    await this.initPromise;
+                }
+
+                if (!this.isInitialized) {
+                    throw new Error('Python 环境初始化失败');
+                }
+
+                try {
+                    // 执行 Python 代码
+                    const result = await this.pyodide.runPythonAsync(code);
+                    return {
+                        success: true,
+                        output: result ? result.toString() : '',
+                        error: null
+                    };
+                } catch (error) {
+                    return {
+                        success: false,
+                        output: null,
+                        error: error.message
+                    };
+                }
+            }
+
+            executeJavaScript(code) {
+                try {
+                    // 使用 Function 构造函数执行 JavaScript 代码
+                    const func = new Function(code);
+                    const result = func();
+                    return {
+                        success: true,
+                        output: result !== undefined ? String(result) : '',
+                        error: null
+                    };
+                } catch (error) {
+                    return {
+                        success: false,
+                        output: null,
+                        error: error.message
+                    };
+                }
+            }
+        }
+
+        // 创建全局执行器实例
+        const codeExecutor = new CodeExecutor();
+
         // 代码块复制功能
         document.addEventListener('DOMContentLoaded', function() {
             // 为每个代码块添加复制按钮
@@ -436,6 +528,41 @@ if __name__ == "__main__":
                     });
                 });
                 block.appendChild(copyBtn);
+            });
+            
+            // 运行按钮功能
+            const runButtons = document.querySelectorAll('.run-btn');
+            runButtons.forEach(button => {
+                button.addEventListener('click', async function() {
+                    const code = this.getAttribute('data-code');
+                    const outputElement = this.nextElementSibling;
+                    
+                    // 禁用按钮并显示加载状态
+                    this.disabled = true;
+                    this.textContent = '运行中...';
+                    outputElement.innerHTML = '<span class="loading-spinner"></span> 正在执行代码...';
+                    outputElement.className = 'result-output loading';
+                    
+                    try {
+                        // 执行代码
+                        const result = await codeExecutor.executePython(code);
+                        
+                        if (result.success) {
+                            outputElement.innerHTML = result.output || '代码执行成功（无输出）';
+                            outputElement.className = 'result-output success';
+                        } else {
+                            outputElement.innerHTML = `错误: ${result.error}`;
+                            outputElement.className = 'result-output error';
+                        }
+                    } catch (error) {
+                        outputElement.innerHTML = `执行错误: ${error.message}`;
+                        outputElement.className = 'result-output error';
+                    } finally {
+                        // 恢复按钮状态
+                        this.disabled = false;
+                        this.textContent = '运行代码';
+                    }
+                });
             });
             
             // 平滑滚动
