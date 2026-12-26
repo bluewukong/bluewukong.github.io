@@ -1,1174 +1,382 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trae Solo 开发教程</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue Monkey — Programmer Wukong | Gorilla Programmer</title>
+  <meta name="description" content="Meet Blue Monkey, a.k.a. Programmer Wukong — a fictional blue gorilla programmer who ships strong code and leaps 10,800 li in one somersault.">
+  <link rel="canonical" href="https://bluewukong.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bluewukong.github.io/">
+  <meta property="og:site_name" content="Blue Monkey — Programmer Wukong">
+  <meta property="og:title" content="Blue Monkey — Programmer Wukong | Gorilla Programmer">
+  <meta property="og:description" content="Meet Blue Monkey, a.k.a. Programmer Wukong — a fictional blue gorilla programmer who ships strong code and leaps 10,800 li in one somersault.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Blue Monkey — Programmer Wukong | Gorilla Programmer">
+  <meta name="twitter:description" content="Meet Blue Monkey, a.k.a. Programmer Wukong — a fictional blue gorilla programmer who ships strong code and leaps 10,800 li in one somersault.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Trae Solo 开发教程</h1>
-            <p>用 Python 学习 Trae Solo 的使用</p>
-        </header>
-        
-        <nav>
-            <div class="nav-container">
-                <div class="nav-toggle" id="navToggle">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-                <ul class="nav-menu" id="navMenu">
-                    <li><a href="#intro">介绍</a></li>
-                    <li><a href="#setup">环境搭建</a></li>
-                    <li><a href="#basic">基本使用</a></li>
-                    <li><a href="#advanced">高级功能</a></li>
-                    <li><a href="#agent">智能体配置</a></li>
-                    <li><a href="#mcp">MCP功能</a></li>
-                    <li><a href="#examples">示例代码</a></li>
-                </ul>
-            </div>
-        </nav>
-        
-        <main>
-            <section id="intro">
-                <h2>什么是 Trae Solo？</h2>
-                <p>Trae Solo 是一个强大的代码助手，可以帮助开发者完成各种编程任务，包括代码生成、bug修复、代码解释等。本教程将通过 Python 示例，详细讲解 Trae Solo 的使用方法。</p>
-                
-                <div class="tip">
-                    <h3>💡 提示</h3>
-                    <p>Trae Solo 可以帮助你快速完成各种编程任务，节省开发时间，提高代码质量。</p>
-                </div>
-                
-                <h3>Trae Solo 的主要功能</h3>
-                <ul>
-                    <li>代码生成：根据需求生成各种编程语言的代码</li>
-                    <li>bug修复：帮助识别和修复代码中的错误</li>
-                    <li>代码解释：解释复杂代码的功能和工作原理</li>
-                    <li>代码优化：优化现有代码，提高性能和可读性</li>
-                    <li>学习助手：帮助学习新的编程语言和技术</li>
-                </ul>
-            </section>
-            
-            <section id="setup">
-                <h2>环境搭建</h2>
-                <p>在开始使用 Trae Solo 之前，我们需要搭建好 Python 开发环境。</p>
-                
-                <div class="step">
-                    <h3>步骤 1：安装 Python</h3>
-                    <p>首先，我们需要安装 Python。你可以从 <a href="https://www.python.org/" target="_blank" style="color: #f1c40f;">Python 官方网站</a> 下载最新版本的 Python。</p>
-                    <p>安装完成后，你可以在命令行中运行以下命令来验证 Python 是否安装成功：</p>
-                    <div class="code-block">
-                        <pre><code>python --version</code></pre>
-                        <button class="run-btn" data-code="print('Python版本检查')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-                
-                <div class="step">
-                    <h3>步骤 2：安装代码编辑器</h3>
-                    <p>推荐使用以下代码编辑器之一：</p>
-                    <ul>
-                        <li><a href="https://code.visualstudio.com/" target="_blank" style="color: #f1c40f;">Visual Studio Code</a>：轻量级、功能强大的代码编辑器</li>
-                        <li><a href="https://www.jetbrains.com/pycharm/" target="_blank" style="color: #f1c40f;">PyCharm</a>：专业的 Python IDE</li>
-                        <li><a href="https://sublimetext.com/" target="_blank" style="color: #f1c40f;">Sublime Text</a>：简洁、快速的代码编辑器</li>
-                    </ul>
-                </div>
-                
-                <div class="step">
-                    <h3>步骤 3：准备工作目录</h3>
-                    <p>创建一个用于存放我们示例代码的目录：</p>
-                    <div class="code-block">
-                        <pre><code>mkdir trae-solo-tutorial
-cd trae-solo-tutorial</code></pre>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="basic">
-                <h2>基本使用</h2>
-                <p>让我们从 Trae Solo 的基本使用开始学习。</p>
-                
-                <h3>示例 1：生成简单的 Python 脚本</h3>
-                <p>假设我们需要一个简单的 Python 脚本来计算两个数的和，我们可以这样请求 Trae Solo：</p>
-                
-                <div class="example-card">
-                    <h3>请求示例</h3>
-                    <div class="code-block">
-                        <pre><code>请帮我生成一个 Python 脚本，用于计算两个数的和。</code></pre>
-                    </div>
-                    
-                    <h3>生成的代码</h3>
-                    <div class="code-block">
-                        <pre><code>def add_numbers(a, b):
-    """
-    计算两个数的和
-    
-    Args:
-        a: 第一个数
-        b: 第二个数
-    
-    Returns:
-        两个数的和
-    """
-    return a + b
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="px-gorilla" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <rect x="5" y="2" width="6" height="1"/>
+        <rect x="3" y="3" width="10" height="1"/>
+        <rect x="2" y="4" width="12" height="1"/>
+        <rect x="1" y="5" width="14" height="1"/>
+        <rect x="1" y="6" width="3" height="1"/>
+        <rect x="6" y="6" width="4" height="1"/>
+        <rect x="12" y="6" width="3" height="1"/>
+        <rect x="1" y="7" width="3" height="1"/>
+        <rect x="6" y="7" width="4" height="1"/>
+        <rect x="12" y="7" width="3" height="1"/>
+        <rect x="2" y="8" width="12" height="1"/>
+        <rect x="3" y="9" width="10" height="1"/>
+        <rect x="3" y="10" width="3" height="1"/>
+        <rect x="10" y="10" width="3" height="1"/>
+        <rect x="5" y="11" width="6" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="px-banana" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <rect x="9" y="3" width="3" height="1"/>
+        <rect x="8" y="4" width="2" height="1"/>
+        <rect x="7" y="5" width="2" height="1"/>
+        <rect x="6" y="6" width="2" height="1"/>
+        <rect x="5" y="7" width="2" height="1"/>
+        <rect x="4" y="8" width="2" height="1"/>
+        <rect x="3" y="9" width="2" height="1"/>
+        <rect x="3" y="10" width="2" height="1"/>
+        <rect x="4" y="11" width="3" height="1"/>
+        <rect x="6" y="12" width="4" height="1"/>
+        <rect x="9" y="11" width="3" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="px-cloud" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <rect x="6" y="4" width="4" height="1"/>
+        <rect x="4" y="5" width="3" height="1"/>
+        <rect x="8" y="5" width="4" height="1"/>
+        <rect x="2" y="6" width="5" height="1"/>
+        <rect x="8" y="6" width="6" height="1"/>
+        <rect x="1" y="7" width="14" height="1"/>
+        <rect x="2" y="8" width="12" height="1"/>
+        <rect x="4" y="9" width="8" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="px-staff" viewBox="0 0 16 16">
+      <g fill="currentColor">
+        <rect x="6" y="1" width="4" height="1"/>
+        <rect x="7" y="2" width="2" height="11"/>
+        <rect x="6" y="13" width="4" height="1"/>
+      </g>
+    </symbol>
+  </svg>
 
-# 测试函数
-num1 = 5
-num2 = 3
-result = add_numbers(num1, num2)
-print(f"{num1} + {num2} = {result}")</code></pre>
-                        <button class="run-btn" data-code="def add_numbers(a, b):\n    return a + b\n\nnum1 = 5\nnum2 = 3\nresult = add_numbers(num1, num2)\nprint(f'{num1} + {num2} = {result}')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-                
-                <h3>示例 2：解释代码</h3>
-                <p>如果我们遇到一段不理解的代码，可以请求 Trae Solo 解释：</p>
-                
-                <div class="example-card">
-                    <h3>请求示例</h3>
-                    <div class="code-block">
-                        <pre><code>请解释以下 Python 代码的功能：
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-def fibonacci(n):
-    if n <= 0:
-        return []
-    elif n == 1:
-        return [0]
-    elif n == 2:
-        return [0, 1]
-    else:
-        fib = [0, 1]
-        for i in range(2, n):
-            fib.append(fib[i-1] + fib[i-2])
-        return fib</code></pre>
-                    </div>
-                    
-                    <h3>解释结果</h3>
-                    <p>这段代码定义了一个名为 <code>fibonacci</code> 的函数，用于生成斐波那契数列的前 <code>n</code> 项。</p>
-                    <ul>
-                        <li>如果 <code>n</code> 小于等于 0，返回空列表</li>
-                        <li>如果 <code>n</code> 等于 1，返回只包含 0 的列表</li>
-                        <li>如果 <code>n</code> 等于 2，返回包含 0 和 1 的列表</li>
-                        <li>否则，生成前 <code>n</code> 项斐波那契数列</li>
-                    </ul>
-                    
-                    <div class="code-block">
-                        <pre><code># 测试斐波那契函数
-print("斐波那契数列测试：")
-for i in range(1, 7):
-    print(f"前{i}项: {fibonacci(i)}")</code></pre>
-                        <button class="run-btn" data-code="def fibonacci(n):\n    if n <= 0:\n        return []\n    elif n == 1:\n        return [0]\n    elif n == 2:\n        return [0, 1]\n    else:\n        fib = [0, 1]\n        for i in range(2, n):\n            fib.append(fib[i-1] + fib[i-2])\n        return fib\n\nprint('斐波那契数列测试：')\nfor i in range(1, 7):\n    print(f'前{i}项: {fibonacci(i)}')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="advanced">
-                <h2>高级功能</h2>
-                <p>了解 Trae Solo 的高级功能，提升开发效率。</p>
-                
-                <h3>示例 3：修复代码 bug</h3>
-                <p>假设我们有一段有 bug 的代码，我们可以请求 Trae Solo 帮助修复：</p>
-                
-                <div class="example-card">
-                    <h3>请求示例</h3>
-                    <div class="code-block">
-                        <pre><code>请帮我修复以下 Python 代码中的 bug：
-
-def divide_numbers(a, b):
-    result = a / b
-    return result
-
-# 测试函数
-print(divide_numbers(10, 0))</code></pre>
-                    </div>
-                    
-                    <h3>修复后的代码</h3>
-                    <div class="code-block">
-                        <pre><code>def divide_numbers(a, b):
-    """
-    计算两个数的商
-    
-    Args:
-        a: 被除数
-        b: 除数
-    
-    Returns:
-        两个数的商
-    
-    Raises:
-        ZeroDivisionError: 如果除数为 0
-    """
-    if b == 0:
-        raise ZeroDivisionError("除数不能为 0")
-    result = a / b
-    return result
-
-# 测试函数
-try:
-    print(divide_numbers(10, 0))
-except ZeroDivisionError as e:
-    print(f"错误：{e}")</code></pre>
-                        <button class="run-btn" data-code="def divide_numbers(a, b):\n    if b == 0:\n        raise ZeroDivisionError('除数不能为 0')\n    result = a / b\n    return result\n\ntry:\n    print(divide_numbers(10, 0))\nexcept ZeroDivisionError as e:\n    print(f'错误：{e}')\n\n# 正常除法测试\nprint('正常除法测试：')\nprint(divide_numbers(10, 2))">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-                
-                <h3>示例 4：优化代码</h3>
-                <p>我们可以请求 Trae Solo 帮助优化现有代码：</p>
-                
-                <div class="example-card">
-                    <h3>请求示例</h3>
-                    <div class="code-block">
-                        <pre><code>请帮我优化以下 Python 代码：
-
-def find_max(numbers):
-    max_num = numbers[0]
-    for num in numbers:
-        if num > max_num:
-            max_num = num
-    return max_num
-
-# 测试函数
-numbers = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
-print(find_max(numbers))</code></pre>
-                    </div>
-                    
-                    <h3>优化后的代码</h3>
-                    <div class="code-block">
-                        <pre><code>def find_max(numbers):
-    """
-    查找列表中的最大值
-    
-    Args:
-        numbers: 数字列表
-    
-    Returns:
-        列表中的最大值
-    
-    Raises:
-        ValueError: 如果列表为空
-    """
-    if not numbers:
-        raise ValueError("列表不能为空")
-    return max(numbers)
-
-# 测试函数
-numbers = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
-print(find_max(numbers))</code></pre>
-                        <button class="run-btn" data-code="def find_max(numbers):\n    if not numbers:\n        raise ValueError('列表不能为空')\n    return max(numbers)\n\n# 测试函数\nnumbers = [1, 3, 5, 7, 9, 2, 4, 6, 8, 10]\nprint(f'最大值: {find_max(numbers)}')\n\n# 空列表测试\ntry:\n    find_max([])\nexcept ValueError as e:\n    print(f'错误：{e}')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="agent">
-                <h2>智能体配置</h2>
-                <p>Trae Solo 支持通过智能体配置来定制化AI助手的行为和功能。通过合理的配置，你可以让AI助手更好地适应你的开发需求。</p>
-                
-                <h3>智能体配置文件示例</h3>
-                <p>创建一个配置文件来定义智能体的行为模式：</p>
-                
-                <div class="example-card">
-                    <h3>智能体配置文件 (agent_config.json)</h3>
-                    <div class="code-block">
-                        <pre><code>{
-    "name": "Python开发助手",
-    "description": "专注于Python开发的智能助手",
-    "personality": {
-        "tone": "专业且友好",
-        "style": "详细解释，提供示例"
-    },
-    "capabilities": {
-        "languages": ["python", "javascript", "html", "css"],
-        "frameworks": ["flask", "django", "react", "vue"],
-        "tasks": ["代码生成", "bug修复", "代码优化", "代码解释"]
-    },
-    "preferences": {
-        "code_style": "pep8",
-        "documentation": "详细",
-        "testing": "单元测试优先"
-    },
-    "constraints": {
-        "max_response_length": 2000,
-        "allow_external_apis": false,
-        "security_level": "high"
-    }
-}</code></pre>
-                        <button class="run-btn" data-code="import json
-
-# 智能体配置示例
-agent_config = {
-    'name': 'Python开发助手',
-    'description': '专注于Python开发的智能助手',
-    'personality': {
-        'tone': '专业且友好',
-        'style': '详细解释，提供示例'
-    },
-    'capabilities': {
-        'languages': ['python', 'javascript', 'html', 'css'],
-        'frameworks': ['flask', 'django', 'react', 'vue'],
-        'tasks': ['代码生成', 'bug修复', '代码优化', '代码解释']
-    }
-}
-
-print('智能体配置信息：')
-print(json.dumps(agent_config, indent=2, ensure_ascii=False))">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-                
-                <h3>智能体初始化代码</h3>
-                <p>使用Python代码初始化智能体：</p>
-                
-                <div class="example-card">
-                    <h3>智能体初始化脚本</h3>
-                    <div class="code-block">
-                        <pre><code>class TraeSoloAgent:
-    """
-    Trae Solo 智能体类
-    """
-    
-    def __init__(self, config_file=None):
-        """
-        初始化智能体
-        
-        Args:
-            config_file: 配置文件路径
-        """
-        self.config = self.load_config(config_file)
-        self.conversation_history = []
-        self.context_window = []
-        
-    def load_config(self, config_file):
-        """
-        加载配置文件
-        """
-        import json
-        
-        # 默认配置
-        default_config = {
-            "name": "Trae Solo Agent",
-            "max_context_length": 4000,
-            "temperature": 0.7,
-            "response_style": "detailed"
-        }
-        
-        if config_file:
-            try:
-                with open(config_file, 'r', encoding='utf-8') as f:
-                    user_config = json.load(f)
-                    # 合并配置
-                    default_config.update(user_config)
-            except FileNotFoundError:
-                print(f"警告：配置文件 {config_file} 不存在，使用默认配置")
-        
-        return default_config
-    
-    def add_to_context(self, message):
-        """
-        添加上下文信息
-        """
-        self.context_window.append(message)
-        # 保持上下文窗口大小
-        if len(self.context_window) > self.config["max_context_length"]:
-            self.context_window = self.context_window[-self.config["max_context_length"]:]
-    
-    def process_request(self, user_input):
-        """
-        处理用户请求
-        """
-        # 添加上下文
-        self.add_to_context({"role": "user", "content": user_input})
-        
-        # 生成响应（这里简化处理）
-        response = self.generate_response(user_input)
-        
-        # 添加到对话历史
-        self.conversation_history.append({
-            "user": user_input,
-            "assistant": response
-        })
-        
-        return response
-    
-    def generate_response(self, user_input):
-        """
-        生成响应（简化版本）
-        """
-        # 在实际应用中，这里会调用AI模型API
-        # 这里使用简单的规则匹配
-        
-        if "代码" in user_input and "生成" in user_input:
-            return "我将为您生成所需的代码。请提供更详细的需求描述。"
-        elif "bug" in user_input.lower() or "错误" in user_input:
-            return "请提供有问题的代码，我将帮助您分析和修复。"
-        elif "解释" in user_input:
-            return "请提供需要解释的代码片段。"
-        else:
-            return "您好！我是Trae Solo智能助手。我可以帮助您完成代码生成、bug修复、代码解释等任务。请告诉我您需要什么帮助？"
-
-# 使用示例
-agent = TraeSoloAgent("agent_config.json")
-response = agent.process_request("帮我生成一个Python函数")
-print(f"智能体响应：{response}")</code></pre>
-                        <button class="run-btn" data-code="class TraeSoloAgent:\n    def __init__(self):\n        self.name = 'Python开发助手'\n        self.conversation_history = []\n    \n    def process_request(self, user_input):\n        if '代码' in user_input and '生成' in user_input:\n            return '我将为您生成所需的代码。请提供更详细的需求描述。'\n        elif 'bug' in user_input.lower() or '错误' in user_input:\n            return '请提供有问题的代码，我将帮助您分析和修复。'\n        elif '解释' in user_input:\n            return '请提供需要解释的代码片段。'\n        else:\n            return '您好！我是Trae Solo智能助手。我可以帮助您完成代码生成、bug修复、代码解释等任务。'\n\n# 使用示例\nagent = TraeSoloAgent()\nprint('智能体初始化完成')\nprint(f'智能体名称: {agent.name}')\nprint('测试请求处理:')\ntest_requests = [\n    '帮我生成一个Python函数',\n    '这段代码有bug',\n    '解释一下这个函数的功能'\n]\nfor request in test_requests:\n    response = agent.process_request(request)\n    print(f'用户: {request}')\n    print(f'助手: {response}')\n    print('---')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="mcp">
-                <h2>MCP功能</h2>
-                <p>Model Context Protocol (MCP) 是一种标准化的协议，用于AI模型与外部工具和服务的交互。Trae Solo 支持MCP协议，可以扩展其功能范围。</p>
-                
-                <h3>MCP协议基础</h3>
-                <p>MCP协议允许AI模型安全地调用外部工具，如：</p>
-                <ul>
-                    <li>文件系统操作</li>
-                    <li>数据库查询</li>
-                    <li>API调用</li>
-                    <li>代码执行</li>
-                    <li>外部工具集成</li>
-                </ul>
-                
-                <h3>MCP工具定义示例</h3>
-                <div class="example-card">
-                    <h3>MCP工具配置文件 (mcp_tools.json)</h3>
-                    <div class="code-block">
-                        <pre><code>{
-    "tools": [
-        {
-            "name": "file_reader",
-            "description": "读取文件内容",
-            "parameters": {
-                "file_path": {
-                    "type": "string",
-                    "description": "文件路径"
-                }
-            },
-            "returns": {
-                "type": "string",
-                "description": "文件内容"
-            }
-        },
-        {
-            "name": "code_executor",
-            "description": "执行Python代码",
-            "parameters": {
-                "code": {
-                    "type": "string",
-                    "description": "要执行的Python代码"
-                }
-            },
-            "returns": {
-                "type": "object",
-                "description": "执行结果"
-            }
-        },
-        {
-            "name": "web_search",
-            "description": "执行网络搜索",
-            "parameters": {
-                "query": {
-                    "type": "string",
-                    "description": "搜索关键词"
-                }
-            },
-            "returns": {
-                "type": "array",
-                "description": "搜索结果列表"
-            }
-        }
-    ]
-}</code></pre>
-                        <button class="run-btn" data-code="import json
-
-# MCP工具配置示例
-mcp_config = {
-    'tools': [
-        {
-            'name': 'file_reader',
-            'description': '读取文件内容',
-            'parameters': {
-                'file_path': {
-                    'type': 'string',
-                    'description': '文件路径'
-                }
-            }
-        },
-        {
-            'name': 'code_executor',
-            'description': '执行Python代码',
-            'parameters': {
-                'code': {
-                    'type': 'string',
-                    'description': '要执行的Python代码'
-                }
-            }
-        }
-    ]
-}
-
-print('MCP工具配置：')
-print(json.dumps(mcp_config, indent=2, ensure_ascii=False))">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-                
-                <h3>MCP客户端实现</h3>
-                <div class="example-card">
-                    <h3>MCP客户端代码</h3>
-                    <div class="code-block">
-                        <pre><code>import json
-import requests
-
-class MCPClient:
-    """
-    MCP协议客户端
-    """
-    
-    def __init__(self, server_url="http://localhost:8000"):
-        self.server_url = server_url
-        self.session_id = None
-    
-    def start_session(self):
-        """
-        开始MCP会话
-        """
-        response = requests.post(
-            f"{self.server_url}/session/start",
-            json={"protocol": "mcp"}
-        )
-        
-        if response.status_code == 200:
-            data = response.json()
-            self.session_id = data["session_id"]
-            return True
-        return False
-    
-    def call_tool(self, tool_name, parameters):
-        """
-        调用MCP工具
-        """
-        if not self.session_id:
-            raise Exception("请先开始会话")
-        
-        payload = {
-            "session_id": self.session_id,
-            "tool": tool_name,
-            "parameters": parameters
-        }
-        
-        response = requests.post(
-            f"{self.server_url}/tool/call",
-            json=payload
-        )
-        
-        if response.status_code == 200:
-            return response.json()
-        else:
-            raise Exception(f"工具调用失败: {response.text}")
-    
-    def list_tools(self):
-        """
-        获取可用工具列表
-        """
-        response = requests.get(f"{self.server_url}/tools")
-        
-        if response.status_code == 200:
-            return response.json()
-        return []
-    
-    def end_session(self):
-        """
-        结束MCP会话
-        """
-        if self.session_id:
-            requests.post(f"{self.server_url}/session/end",
-                         json={"session_id": self.session_id})
-            self.session_id = None
-
-# 使用示例
-client = MCPClient()
-
-# 开始会话
-if client.start_session():
-    print("MCP会话开始成功")
-    
-    # 获取可用工具
-    tools = client.list_tools()
-    print(f"可用工具: {[tool['name'] for tool in tools]}")
-    
-    # 调用工具示例
-    try:
-        result = client.call_tool("file_reader", {"file_path": "test.py"})
-        print(f"文件读取结果: {result}")
-    except Exception as e:
-        print(f"工具调用错误: {e}")
-    
-    # 结束会话
-    client.end_session()
-    print("MCP会话结束")
-else:
-    print("MCP会话开始失败")</code></pre>
-                        <button class="run-btn" data-code="# MCP客户端模拟示例\nprint('MCP功能演示：')\nprint('=' * 30)\n\nclass MockMCPClient:\n    def start_session(self):\n        print('MCP会话开始成功')\n        return True\n    \n    def list_tools(self):\n        return [\n            {'name': 'file_reader', 'description': '读取文件内容'},\n            {'name': 'code_executor', 'description': '执行Python代码'},\n            {'name': 'web_search', 'description': '执行网络搜索'}\n        ]\n    \n    def call_tool(self, tool_name, parameters):\n        print(f'调用工具: {tool_name}')\n        print(f'参数: {parameters}')\n        return {'result': '模拟执行结果', 'status': 'success'}\n    \n    def end_session(self):\n        print('MCP会话结束')\n\n# 使用示例\nclient = MockMCPClient()\nif client.start_session():\n    tools = client.list_tools()\n    print(f'可用工具: {[tool[\"name\"] for tool in tools]}')\n    \n    # 模拟工具调用\n    result = client.call_tool('file_reader', {'file_path': 'test.py'})\n    print(f'工具调用结果: {result}')\n    \n    client.end_session()">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-                
-                <h3>MCP集成示例</h3>
-                <div class="example-card">
-                    <h3>将MCP集成到智能体中</h3>
-                    <div class="code-block">
-                        <pre><code>class EnhancedTraeSoloAgent:
-    """
-    增强版Trae Solo智能体，集成MCP功能
-    """
-    
-    def __init__(self, mcp_client=None):
-        self.mcp_client = mcp_client
-        self.available_tools = []
-        
-        if mcp_client:
-            self.initialize_mcp_tools()
-    
-    def initialize_mcp_tools(self):
-        """
-        初始化MCP工具
-        """
-        try:
-            if self.mcp_client.start_session():
-                self.available_tools = self.mcp_client.list_tools()
-                print(f"MCP工具初始化成功，可用工具: {len(self.available_tools)}")
-            else:
-                print("MCP工具初始化失败")
-        except Exception as e:
-            print(f"MCP初始化错误: {e}")
-    
-    def process_with_tools(self, user_input):
-        """
-        使用MCP工具处理用户请求
-        """
-        # 分析用户请求，决定是否需要使用工具
-        tool_usage = self.analyze_tool_need(user_input)
-        
-        if tool_usage["needs_tool"]:
-            # 使用MCP工具
-            return self.use_mcp_tool(tool_usage["tool_name"], tool_usage["parameters"])
-        else:
-            # 使用常规处理
-            return self.process_request(user_input)
-    
-    def analyze_tool_need(self, user_input):
-        """
-        分析是否需要使用MCP工具
-        """
-        # 简单的关键词匹配（实际应用中可以使用更复杂的NLP）
-        if any(keyword in user_input.lower() for keyword in ["读取文件", "打开文件", "file"]):
-            return {
-                "needs_tool": True,
-                "tool_name": "file_reader",
-                "parameters": self.extract_file_path(user_input)
-            }
-        elif any(keyword in user_input.lower() for keyword in ["执行代码", "运行代码", "execute"]):
-            return {
-                "needs_tool": True,
-                "tool_name": "code_executor",
-                "parameters": self.extract_code(user_input)
-            }
-        else:
-            return {"needs_tool": False}
-    
-    def use_mcp_tool(self, tool_name, parameters):
-        """
-        使用MCP工具
-        """
-        try:
-            result = self.mcp_client.call_tool(tool_name, parameters)
-            return self.format_tool_result(result)
-        except Exception as e:
-            return f"工具调用失败: {e}"
-    
-    def format_tool_result(self, result):
-        """
-        格式化工具返回结果
-        """
-        return f"工具执行成功:\n{result}"
-
-# 使用示例
-mcp_client = MCPClient()  # 假设已初始化
-agent = EnhancedTraeSoloAgent(mcp_client)
-
-# 处理不同类型的请求
-requests = [
-    "请帮我读取config.py文件",
-    "执行这段Python代码: print('hello world')",
-    "帮我生成一个计算器函数"
-]
-
-for req in requests:
-    response = agent.process_with_tools(req)
-    print(f"用户: {req}")
-    print(f"助手: {response}")
-    print("---")</code></pre>
-                        <button class="run-btn" data-code="# 增强版智能体模拟示例\nprint('增强版智能体演示：')\nprint('=' * 30)\n\nclass MockEnhancedAgent:\n    def process_with_tools(self, user_input):\n        if '读取文件' in user_input or 'file' in user_input.lower():\n            return '使用文件读取工具处理请求...\\n文件内容: 模拟文件内容'\n        elif '执行代码' in user_input or '运行代码' in user_input:\n            return '使用代码执行工具处理请求...\\n执行结果: 代码执行成功'\n        else:\n            return '使用常规处理方式...\\n响应: 我将为您处理这个请求。'\n\n# 使用示例\nagent = MockEnhancedAgent()\ntest_requests = [\n    '请帮我读取config.py文件',\n    '执行这段Python代码: print(\"hello world\")',\n    '帮我生成一个计算器函数'\n]\n\nfor req in test_requests:\n    response = agent.process_with_tools(req)\n    print(f'用户: {req}')\n    print(f'助手: {response}')\n    print('---')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="examples">
-                <h2>示例代码</h2>
-                <p>通过实际示例代码，学习 Trae Solo 的应用。</p>
-                
-                <h3>示例 5：创建一个简单的 Web 服务器</h3>
-                <div class="example-card">
-                    <h3>请求示例</h3>
-                    <div class="code-block">
-                        <pre><code>请帮我创建一个简单的 Python Web 服务器，用于展示静态 HTML 页面。</code></pre>
-                    </div>
-                    
-                    <h3>生成的代码</h3>
-                    <div class="code-block">
-                        <pre><code>#!/usr/bin/env python3
-"""
-简单的 Python Web 服务器
-"""
-
-import http.server
-import socketserver
-import os
-
-# 服务器配置
-PORT = 8000
-DIRECTORY = "public"
-
-class MyHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=DIRECTORY, **kwargs)
-
-# 创建 public 目录（如果不存在）
-if not os.path.exists(DIRECTORY):
-    os.makedirs(DIRECTORY)
-    # 创建一个简单的 HTML 页面
-    with open(os.path.join(DIRECTORY, "index.html"), "w") as f:
-        f.write("""
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>简单 Web 服务器</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        h1 {
-            color: #333;
-        }
-    </style>
-</head>
-<body>
-    <h1>欢迎使用 Trae Solo 生成的 Web 服务器！</h1>
-    <p>这是一个简单的静态网站，由 Python 内置的 http.server 模块提供服务。</p>
-</body>
-</html>
-        """)
-
-# 启动服务器
-with socketserver.TCPServer(("", PORT), MyHTTPRequestHandler) as httpd:
-    print(f"服务器正在运行，访问地址：http://localhost:{PORT}")
-    print(f"静态文件目录：{os.path.abspath(DIRECTORY)}")
-    print("按 Ctrl+C 停止服务器")
-    try:
-        httpd.serve_forever()
-    except KeyboardInterrupt:
-        print("\n服务器已停止")
-        httpd.server_close()</code></pre>
-                        <button class="run-btn" data-code="print('Web服务器代码演示：')\nprint('此代码需要本地环境运行，这里仅展示基本功能')\nprint('PORT = 8000')\nprint('DIRECTORY = \"public\"')\nprint('服务器启动命令: python -m http.server 8000')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-                
-                <h3>示例 6：数据分析示例</h3>
-                <div class="example-card">
-                    <h3>请求示例</h3>
-                    <div class="code-block">
-                        <pre><code>请帮我生成一个 Python 脚本，用于分析 CSV 文件中的数据，包括计算平均值、中位数和标准差。</code></pre>
-                    </div>
-                    
-                    <h3>生成的代码</h3>
-                    <div class="code-block">
-                        <pre><code>#!/usr/bin/env python3
-"""
-CSV 数据分析脚本
-"""
-
-import csv
-import statistics
-import argparse
-
-def analyze_csv(file_path, column_name):
-    """
-    分析 CSV 文件中的指定列数据
-    
-    Args:
-        file_path: CSV 文件路径
-        column_name: 要分析的列名
-    
-    Returns:
-        包含统计信息的字典
-    """
-    data = []
-    
-    with open(file_path, 'r', newline='', encoding='utf-8') as csvfile:
-        reader = csv.DictReader(csvfile)
-        
-        # 检查列名是否存在
-        if column_name not in reader.fieldnames:
-            raise ValueError(f"列 '{column_name}' 不存在于文件中")
-        
-        # 读取数据
-        for row in reader:
-            try:
-                value = float(row[column_name])
-                data.append(value)
-            except ValueError:
-                # 跳过非数值数据
-                continue
-    
-    if not data:
-        raise ValueError(f"列 '{column_name}' 中没有有效的数值数据")
-    
-    # 计算统计信息
-    stats = {
-        '样本数量': len(data),
-        '平均值': statistics.mean(data),
-        '中位数': statistics.median(data),
-        '标准差': statistics.stdev(data) if len(data) > 1 else 0,
-        '最小值': min(data),
-        '最大值': max(data)
-    }
-    
-    return stats
-
-def main():
-    """
-    主函数
-    """
-    parser = argparse.ArgumentParser(description='分析 CSV 文件中的数据')
-    parser.add_argument('file', help='CSV 文件路径')
-    parser.add_argument('column', help='要分析的列名')
-    
-    args = parser.parse_args()
-    
-    try:
-        stats = analyze_csv(args.file, args.column)
-        
-        # 打印结果
-        print("数据分析结果：")
-        print("=" * 30)
-        for key, value in stats.items():
-            print(f"{key}: {value:.2f}")
-            
-    except FileNotFoundError:
-        print(f"错误：文件 '{args.file}' 不存在")
-    except ValueError as e:
-        print(f"错误：{e}")
-    except Exception as e:
-        print(f"发生未知错误：{e}")
-
-if __name__ == "__main__":
-    main()</code></pre>
-                        <button class="run-btn" data-code="import statistics\n\n# 模拟数据分析功能\nprint('数据分析示例：')\nprint('=' * 30)\n\n# 模拟数据\ndata = [10, 20, 30, 40, 50, 15, 25, 35, 45, 55]\nprint(f'样本数据: {data}')\nprint(f'样本数量: {len(data)}')\nprint(f'平均值: {statistics.mean(data):.2f}')\nprint(f'中位数: {statistics.median(data):.2f}')\nprint(f'标准差: {statistics.stdev(data):.2f}')\nprint(f'最小值: {min(data)}')\nprint(f'最大值: {max(data)}')">运行代码</button>
-                        <div class="result-output"></div>
-                    </div>
-                </div>
-            </section>
-        </main>
-        
-        <footer>
-            <p>&copy; 2025 Trae Solo 开发教程</p>
-        </footer>
-        
-        <!-- 返回顶部按钮 -->
-        <button id="back-to-top" title="返回顶部">↑</button>
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="#home" aria-label="Blue Monkey — home">
+        <svg class="brand__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-gorilla"></use></svg>
+        <span class="brand__text">BLUE MONKEY</span>
+      </a>
+      <button class="nav-toggle" type="button" hidden aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation menu">Menu</button>
+      <nav id="primary-nav" class="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#manifesto">Manifesto</a></li>
+          <li><a href="#habitat">Habitat</a></li>
+        </ul>
+      </nav>
     </div>
-    
-    <script>
-        // 简单的Python代码模拟执行器
-        class PythonSimulator {
-            constructor() {
-                this.isInitialized = true;
-            }
+  </header>
 
-            async executePython(code) {
-                // 模拟Python代码执行
-                return new Promise((resolve) => {
-                    setTimeout(() => {
-                        try {
-                            // 解析Python代码并模拟执行
-                            const result = this.simulatePythonExecution(code);
-                            resolve({
-                                success: true,
-                                output: result,
-                                error: null
-                            });
-                        } catch (error) {
-                            resolve({
-                                success: false,
-                                output: null,
-                                error: error.message
-                            });
-                        }
-                    }, 500); // 模拟执行延迟
-                });
-            }
+  <main id="main-content" tabindex="-1">
+    <section id="home" class="hero section" aria-labelledby="home-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="section__eyebrow" aria-hidden="true">// FICTIONAL GORILLA PROGRAMMER</p>
+          <h1 id="home-title" class="hero__title">Blue Monkey</h1>
+          <p class="hero__alias">Programmer Wukong</p>
+          <p class="hero__slogan">Strong code. Quick wit. 10,800 li per somersault.</p>
+          <p class="hero__intro">A fictional blue gorilla who writes code, guards the banana grove, and occasionally mistakes a bug report for a banana.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#about">Explore the Grove</a>
+            <a class="btn btn--secondary" href="#habitat">Find My Habitat</a>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <figure class="hero__figure">
+            <svg class="hero__portrait" viewBox="0 0 16 16" role="img" aria-label="Pixel-art portrait of Blue Monkey, a fictional blue gorilla programmer" focusable="false"><use href="#px-gorilla"></use></svg>
+          </figure>
+        </div>
+      </div>
+      <div class="container">
+        <dl class="hero__facts">
+          <div class="fact">
+            <dt>Species</dt>
+            <dd>Gorilla (self-proclaimed monkey)</dd>
+          </div>
+          <div class="fact">
+            <dt>Role</dt>
+            <dd>Full-stack jungle engineer</dd>
+          </div>
+          <div class="fact">
+            <dt>Signature move</dt>
+            <dd>10,800 li per somersault</dd>
+          </div>
+          <div class="fact">
+            <dt>Fuel</dt>
+            <dd>Bananas, black coffee, clean logs</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-            simulatePythonExecution(code) {
-                // 简单的Python代码模拟器
-                let output = '';
-                
-                // 处理print语句
-                const printMatches = code.match(/print\([^)]*\)/g);
-                if (printMatches) {
-                    printMatches.forEach(printStmt => {
-                        // 提取print内容
-                        const content = printStmt.match(/print\((['"])(.*?)\1\)/);
-                        if (content) {
-                            output += content[2] + '\n';
-                        } else {
-                            // 处理变量插值
-                            const varMatch = printStmt.match(/print\(f(['"])(.*?)\1\)/);
-                            if (varMatch) {
-                                output += this.processFString(varMatch[2]) + '\n';
-                            } else {
-                                output += '输出内容\n';
-                            }
-                        }
-                    });
-                }
-                
-                // 处理函数定义和调用
-                if (code.includes('def ')) {
-                    output += '函数定义和调用成功\n';
-                }
-                
-                // 处理数学运算
-                if (code.includes('+') || code.includes('-') || code.includes('*') || code.includes('/')) {
-                    output += '数学运算完成\n';
-                }
-                
-                // 处理特定示例的模拟输出
-                if (code.includes('Python版本检查')) {
-                    output = 'Python 3.9.0\n';
-                } else if (code.includes('add_numbers')) {
-                    output = '5 + 3 = 8\n';
-                } else if (code.includes('fibonacci')) {
-                    output = `斐波那契数列测试：
-前1项: [0]
-前2项: [0, 1]
-前3项: [0, 1, 1]
-前4项: [0, 1, 1, 2]
-前5项: [0, 1, 1, 2, 3]
-前6项: [0, 1, 1, 2, 3, 5]
-`;
-                } else if (code.includes('divide_numbers')) {
-                    output = `错误：除数不能为 0
-正常除法测试：
-5.0
-`;
-                } else if (code.includes('find_max')) {
-                    output = `最大值: 10
-错误：列表不能为空
-`;
-                } else if (code.includes('Web服务器代码演示')) {
-                    output = `Web服务器代码演示：
-此代码需要本地环境运行，这里仅展示基本功能
-PORT = 8000
-DIRECTORY = "public"
-服务器启动命令: python -m http.server 8000
-`;
-                } else if (code.includes('数据分析示例')) {
-                    output = `数据分析示例：
-==============================
-样本数据: [10, 20, 30, 40, 50, 15, 25, 35, 45, 55]
-样本数量: 10
-平均值: 32.50
-中位数: 32.50
-标准差: 15.14
-最小值: 10
-最大值: 55
-`;
-                }
-                
-                return output || '代码执行成功（无输出）';
-            }
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <p class="section__eyebrow" aria-hidden="true">01 // ABOUT</p>
+        <h2 id="about-title" class="section__title">Meet the Gorilla Behind the Keyboard</h2>
+        <div class="about__body">
+          <p>Blue Monkey is a fictional blue gorilla programmer with a suspiciously strong grip on both a keyboard and a banana. His friends call him a monkey. He stopped correcting them years ago. His full title, Programmer Wukong, is a playful nod to the classic Monkey King legend — reimagined here as a grumpy-but-friendly ape who debugs in the jungle.</p>
+          <p>By day, he turns curiosity and black coffee into working software. By night, he guards the banana grove from queue overflows, merge conflicts, and anyone who says "it works on my machine." His mission is simple: keep the forest's code strong, readable, and slightly funnier than necessary.</p>
+          <p>Everything on this page is fiction. No real human, ape, or monkey was consulted, employed, or mildly inconvenienced in the making of this website.</p>
+        </div>
+        <ul class="tag-list">
+          <li data-persona-tag>RELENTLESSLY CURIOUS</li>
+          <li data-persona-tag>BANANA-POWERED</li>
+          <li data-persona-tag>CALM IN A CRASH</li>
+        </ul>
+      </div>
+    </section>
 
-            processFString(fstring) {
-                // 简单的f-string处理
-                return fstring.replace(/\{(.*?)\}/g, (match, variable) => {
-                    // 模拟变量值
-                    if (variable === 'num1') return '5';
-                    if (variable === 'num2') return '3';
-                    if (variable.includes('result')) return '8';
-                    return '值';
-                });
-            }
-        }
+    <section id="skills" class="section section--alt" aria-labelledby="skills-title">
+      <div class="container">
+        <p class="section__eyebrow" aria-hidden="true">02 // SKILLS</p>
+        <h2 id="skills-title" class="section__title">The Skills Grove</h2>
+        <p class="section__intro">Every skill is rated from 1 to 5 bananas — five being "can do it with one hand while holding a snack."</p>
+        <div class="skills__grid">
+          <div class="skill-category" data-skill-category>
+            <h3 class="skill-category__name">Languages &amp; Runtimes</h3>
+            <ul class="skill-list">
+              <li class="skill" data-skill-item data-banana-tier="4">
+                <span class="skill__name">JavaScript</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">4 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="4">
+                <span class="skill__name">Python</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">4 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="3">
+                <span class="skill__name">SQL</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">3 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="3">
+                <span class="skill__name">Bash</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">3 / 5 bananas</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="skill-category" data-skill-category>
+            <h3 class="skill-category__name">Tools &amp; Craft</h3>
+            <ul class="skill-list">
+              <li class="skill" data-skill-item data-banana-tier="5">
+                <span class="skill__name">Git</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">5 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="4">
+                <span class="skill__name">Debugging</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">4 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="3">
+                <span class="skill__name">Testing &amp; Quality Gates</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">3 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="4">
+                <span class="skill__name">Terminal Sorcery</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">4 / 5 bananas</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="skill-category" data-skill-category>
+            <h3 class="skill-category__name">Gorilla Powers</h3>
+            <ul class="skill-list">
+              <li class="skill" data-skill-item data-banana-tier="5">
+                <span class="skill__name">Bug Spotting</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">5 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="4">
+                <span class="skill__name">Code Review Roar</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">4 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="3">
+                <span class="skill__name">Sprint Planning Stamina</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--empty" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">3 / 5 bananas</span>
+                </span>
+              </li>
+              <li class="skill" data-skill-item data-banana-tier="5">
+                <span class="skill__name">Banana Inventory Management</span>
+                <span class="skill__rating">
+                  <span class="banana-row" aria-hidden="true"><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg><svg class="banana banana--filled" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-banana"></use></svg></span>
+                  <span class="skill__rating-text">5 / 5 bananas</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        // 创建全局执行器实例
-        const codeExecutor = new PythonSimulator();
+    <section id="works" class="section" aria-labelledby="works-title">
+      <div class="container">
+        <p class="section__eyebrow" aria-hidden="true">03 // WORKS</p>
+        <h2 id="works-title" class="section__title">Fictional Projects from the Grove</h2>
+        <p class="section__intro">Every project below is invented for this character. There are no links, downloads, or repos — only jungle flavor.</p>
+        <div class="works__grid">
+          <article class="project-card" data-project-card>
+            <h3 class="project-card__name">BananaDB</h3>
+            <p class="project-card__blurb">A key-value store that forgets nothing — except where it buried the keys. Queries return in O(1), or your banana back.</p>
+            <ul class="project-card__tags">
+              <li class="chip">Database</li>
+              <li class="chip">Snack-Driven</li>
+              <li class="chip">Fictional</li>
+            </ul>
+            <p class="project-card__status"><span class="status-badge">Fictional — coming soon</span></p>
+          </article>
+          <article class="project-card" data-project-card>
+            <h3 class="project-card__name">ApeScript</h3>
+            <p class="project-card__blurb">A programming language where every error message ends with a reassuring grunt. Semicolons are optional; bananas are mandatory.</p>
+            <ul class="project-card__tags">
+              <li class="chip">Language</li>
+              <li class="chip">Prototype</li>
+              <li class="chip">Tabs vs. Spaces</li>
+            </ul>
+            <p class="project-card__status"><span class="status-badge">Fictional — coming soon</span></p>
+          </article>
+          <article class="project-card" data-project-card>
+            <h3 class="project-card__name">Jungle CI</h3>
+            <p class="project-card__blurb">A build pipeline so fast it finishes before you press Enter. It only fails when the vine is slippery.</p>
+            <ul class="project-card__tags">
+              <li class="chip">Automation</li>
+              <li class="chip">Pipelines</li>
+              <li class="chip">Fictional</li>
+            </ul>
+            <p class="project-card__status"><span class="status-badge">Fictional — coming soon</span></p>
+          </article>
+          <article class="project-card" data-project-card>
+            <h3 class="project-card__name">VineOps</h3>
+            <p class="project-card__blurb">Monitoring dashboards for every leaf in the canopy. Alerts you the moment something swings in production.</p>
+            <ul class="project-card__tags">
+              <li class="chip">DevOps</li>
+              <li class="chip">Monitoring</li>
+              <li class="chip">Fictional</li>
+            </ul>
+            <p class="project-card__status"><span class="status-badge">Fictional — coming soon</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        // 代码块复制功能
-        document.addEventListener('DOMContentLoaded', function() {
-            // 导航栏切换功能
-            const navToggle = document.getElementById('navToggle');
-            const navMenu = document.getElementById('navMenu');
-            
-            if (navToggle && navMenu) {
-                navToggle.addEventListener('click', function() {
-                    navMenu.classList.toggle('active');
-                    navToggle.classList.toggle('active');
-                });
-                
-                // 点击菜单项后关闭移动菜单
-                const navLinks = navMenu.querySelectorAll('a');
-                navLinks.forEach(link => {
-                    link.addEventListener('click', function() {
-                        if (window.innerWidth <= 768) {
-                            navMenu.classList.remove('active');
-                            navToggle.classList.remove('active');
-                        }
-                    });
-                });
-                
-                // 点击页面其他区域关闭菜单
-                document.addEventListener('click', function(event) {
-                    if (window.innerWidth <= 768 && 
-                        !navToggle.contains(event.target) && 
-                        !navMenu.contains(event.target)) {
-                        navMenu.classList.remove('active');
-                        navToggle.classList.remove('active');
-                    }
-                });
-            }
-            
-            // 为每个代码块添加复制按钮
-            const codeBlocks = document.querySelectorAll('.code-block');
-            codeBlocks.forEach((block, index) => {
-                const copyBtn = document.createElement('button');
-                copyBtn.className = 'copy-btn';
-                copyBtn.textContent = '复制代码';
-                copyBtn.addEventListener('click', () => {
-                    const code = block.querySelector('code').textContent;
-                    navigator.clipboard.writeText(code).then(() => {
-                        copyBtn.textContent = '已复制!';
-                        setTimeout(() => {
-                            copyBtn.textContent = '复制代码';
-                        }, 2000);
-                    });
-                });
-                block.appendChild(copyBtn);
-            });
-            
-            // 运行按钮功能
-            const runButtons = document.querySelectorAll('.run-btn');
-            runButtons.forEach(button => {
-                button.addEventListener('click', async function() {
-                    const code = this.getAttribute('data-code');
-                    const outputElement = this.nextElementSibling;
-                    
-                    // 禁用按钮并显示加载状态
-                    this.disabled = true;
-                    this.textContent = '运行中...';
-                    outputElement.innerHTML = '<span class="loading-spinner"></span> 正在执行代码...';
-                    outputElement.className = 'result-output loading';
-                    
-                    try {
-                        // 执行代码
-                        const result = await codeExecutor.executePython(code);
-                        
-                        if (result.success) {
-                            outputElement.innerHTML = result.output.replace(/\n/g, '<br>');
-                            outputElement.className = 'result-output success';
-                        } else {
-                            outputElement.innerHTML = `错误: ${result.error}`;
-                            outputElement.className = 'result-output error';
-                        }
-                    } catch (error) {
-                        outputElement.innerHTML = `执行错误: ${error.message}`;
-                        outputElement.className = 'result-output error';
-                    } finally {
-                        // 恢复按钮状态
-                        this.disabled = false;
-                        this.textContent = '运行代码';
-                    }
-                });
-            });
-            
-            // 平滑滚动
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 20,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-            
-            // 返回顶部按钮
-            const backToTopBtn = document.getElementById('back-to-top');
-            window.addEventListener('scroll', () => {
-                if (window.pageYOffset > 300) {
-                    backToTopBtn.style.display = 'block';
-                } else {
-                    backToTopBtn.style.display = 'none';
-                }
-            });
-            
-            backToTopBtn.addEventListener('click', () => {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            });
-            
-            // 导航栏高亮
-            window.addEventListener('scroll', () => {
-                const sections = document.querySelectorAll('section');
-                const navLinks = document.querySelectorAll('nav a');
-                
-                let current = '';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.clientHeight;
-                    if (pageYOffset >= sectionTop - 100) {
-                        current = section.getAttribute('id');
-                    }
-                });
-                
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${current}`) {
-                        link.classList.add('active');
-                    }
-                });
-            });
-        });
-    </script>
+    <section id="manifesto" class="section" aria-labelledby="manifesto-title">
+      <div class="container">
+        <p class="section__eyebrow" aria-hidden="true">04 // MANIFESTO</p>
+        <svg class="manifesto__staff" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-staff"></use></svg>
+        <h2 id="manifesto-title" class="section__title">The Gorilla Coding Laws</h2>
+        <p class="section__intro">Five rules carved into the oldest tree in the grove.</p>
+        <ol class="law-list">
+          <li class="law" data-law>Readability beats cleverness. Clever code is a riddle; readable code is a tool.</li>
+          <li class="law" data-law>Test the path you fear most. That is where the bugs throw bananas.</li>
+          <li class="law" data-law>Small commits, clear messages. Future you has a terrible memory.</li>
+          <li class="law" data-law>Never blame the intern — especially when the intern is past you.</li>
+          <li class="law" data-law>Be kind in code review. The code cannot defend itself.</li>
+        </ol>
+        <aside class="mdpro-promo" data-mdpro-promo aria-labelledby="mdpro-title">
+          <p class="section__eyebrow" aria-hidden="true">// FIELD-TESTED TOOL</p>
+          <h3 id="mdpro-title" class="mdpro-promo__title">Even a Gorilla Has to Read the Docs</h3>
+          <p class="mdpro-promo__body">When Blue Monkey is buried in Markdown, he opens MDPro — a read-only Markdown reader built for the AI coding era. Double-click a .md file, read it cleanly, close it. No editing, no library, no fuss. Think of it as a banana for your documentation.</p>
+          <a class="btn btn--primary mdpro-promo__link" href="https://github.com/bluewukong/MDPro" target="_blank" rel="noopener noreferrer">Inspect MDPro on GitHub <span class="mdpro-promo__hint">(opens in a new tab)</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="habitat" class="section" aria-labelledby="habitat-title">
+      <div class="container">
+        <p class="section__eyebrow" aria-hidden="true">05 // HABITAT</p>
+        <h2 id="habitat-title" class="section__title">The Habitat</h2>
+        <p class="section__intro">Where Blue Monkey hangs out. Every address and account below is fictional — this character lives only on this page.</p>
+        <dl class="habitat-list">
+          <div class="habitat-entry" data-habitat-entry>
+            <dt>Canopy HQ</dt>
+            <dd>Oldest fig tree, Sector 7, The Fictional Jungle</dd>
+          </div>
+          <div class="habitat-entry" data-habitat-entry>
+            <dt>Handle</dt>
+            <dd>@bluemonkey — fictional, no real account exists</dd>
+          </div>
+          <div class="habitat-entry" data-habitat-entry>
+            <dt>Current status</dt>
+            <dd>Climbing the backlog, one branch at a time (fictional)</dd>
+          </div>
+          <div class="habitat-entry" data-habitat-entry>
+            <dt>Office hours</dt>
+            <dd>Whenever the coffee is ready (fictional)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">© 2026 Blue Monkey / Programmer Wukong. A fictional character showcase. No monkeys were promoted to management.</p>
+      <div class="cloud-egg-wrap">
+        <a id="cloud-egg" class="cloud-egg" href="#home" aria-label="Ride the Somersault Cloud back to top (easter egg)">
+          <svg class="cloud-egg__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#px-cloud"></use></svg>
+          <span class="cloud-egg__label">Somersault Cloud ↑</span>
+        </a>
+        <span class="cloud-egg__count">Somersaults: <span id="cloud-count">0</span></span>
+        <p id="cloud-quip" class="cloud-egg__quip" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
