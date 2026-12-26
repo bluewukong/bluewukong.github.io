@@ -39,7 +39,7 @@
 | GATE-3 | Plan | ✅ 已通过（2026-12-26） | 负责人确认“继续”；plan/research/data-model/content-spec/contracts/quickstart 通过，宪法复核 PASS |
 | GATE-4 | Tasks | ✅ 已通过（2026-12-26） | 负责人确认 tasks 通过；32 个任务、[P] 8 处、受限字段 54/54 引用覆盖 |
 | GATE-5 | Analyze | ✅ 已通过（2026-12-26） | 负责人确认修复并“通过”复检、指示进入 implement；Round 2 复检 0 未决；Round 3 实现期发现即时回写；Round 4 CR-001 复检 0 未决 |
-| GATE-6 | Implement | ✅ 已通过并上线（2026-12-26） | 负责人确认交付并关闭 GATE-6；证据：T001–T037 全部 `[X]`；verify-site 92/92 PASS；Node 23/23；Chrome CDP 28/28；核心资源 45,956 bytes；SC-013 通过；**SC-011 已发布通过**：仓库 Public + 提交 `ca1c694` 推送 `origin/main` 后 `https://bluewukong.github.io/` HTTP 200，标题/H1/资源/旧内容清除均复测通过 |
+| GATE-6 | Implement | ✅ 已通过并上线（2026-12-26） | 负责人确认交付并关闭 GATE-6；证据：T001–T038 全部 `[X]`；verify-site 92/92 PASS；Node 23/23；Chrome CDP 28/28；核心资源 48,343 bytes；SC-013 通过；**SC-011 已发布通过**：仓库 Public + 提交 `ca1c694` 推送 `origin/main` 后 `https://bluewukong.github.io/` HTTP 200，标题/H1/资源/旧内容清除均复测通过 |
 
 ## 阶段约定
 
@@ -64,3 +64,4 @@
 | 2026-12-26 | 负责人 CR-001：有趣地推荐 MDPro（https://github.com/bluewukong/MDPro）；宪法 v1.0.0→v1.1.0（唯一 MDPro 外链窄例外）；新增 FR-023/SC-013/MdproPromo/Phase 8 T033–T037 并实现 Manifesto 推荐块；复验 verify 92/92、CDP 28/28；GATE-6 待人工验收 |
 | 2026-12-26 | 负责人回复“确认”：GATE-6 ✅ 通过，全流程完成；宪法 Sync Impact Report 注释移除 |
 | 2026-12-26 | 发布完成：仓库已 Public，提交 `ca1c694` 推送 `origin/main`，GitHub Pages 自动启用；SC-011 复测通过（https://bluewukong.github.io/ HTTP 200，新标题/H1/MDPro 链接正确，旧教程 0，静态资源 200） |
+| 2026-12-26 | 负责人 CR-002：重绘更像大猩猩的头像/favicon（16×16 多灰阶像素大猩猩脸，仅灰阶令牌）；新增 Phase 9 T038；复验 verify 92/92、CDP 28/28（核心资源 48,343 bytes）并提交推送上线 |

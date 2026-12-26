@@ -363,8 +363,9 @@ def main() -> int:
             color_fn.append(name)
     v4.append(("no rgb()/hsl() color functions", not color_fn, f"found={color_fn}"))
     fav_hex = {h.lower() for h in HEX_RE.findall(texts["favicon.svg"])}
-    v4.append(("favicon.svg uses only #0a0a0a and #f7f7f7",
-               fav_hex <= {"#0a0a0a", "#f7f7f7"}, f"colors={sorted(fav_hex)}"))
+    fav_palette = {"#0a0a0a", "#2e2e2e", "#8a8a8a", "#c7c7c7", "#f7f7f7", "#ffffff"}
+    v4.append(("favicon.svg uses only the approved grayscale palette",
+               fav_hex <= fav_palette, f"colors={sorted(fav_hex)}"))
     v4.append(("style.css prefers-reduced-motion support",
                "prefers-reduced-motion" in texts["style.css"]))
     v4.append(("style.css forced-colors support",

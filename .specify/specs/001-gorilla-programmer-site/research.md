@@ -39,6 +39,7 @@
 - **Decision**: 在 `style.css` 的 `:root` 定义纯灰度令牌（所有颜色 R=G=B）：
   - 背景：`--bg: #0a0a0a`；`--surface: #121212`；`--surface-alt: #181818`
   - 边框：`--border: #2e2e2e`；`--border-strong: #4a4a4a`（非文本装饰）
+  - 像素插画灰阶：`--gray-550: #8a8a8a`（毛色/鼻梁填充，仅用于非文本像素图形；对 `#0a0a0a` 对比度约 5.4:1）
   - 文本：`--text: #ededed`；`--text-strong: #f7f7f7`；`--text-muted: #a3a3a3`；`--secondary: #c7c7c7`（可选次级文本）；`--white: #ffffff`
   - 反白控件：`--on-invert: #0a0a0a`（用于 `#f7f7f7` 高亮按钮/焦点块）
   - `meta theme-color` = `#0a0a0a`；全站不提供浅色主题或切换。
@@ -62,12 +63,12 @@
 
 ### D-03 像素视觉资产（单色内联 SVG）
 
-- **Decision**: 在 `index.html` 内放置一个内联 SVG sprite（`aria-hidden="true"` 的 `<svg>` 定义 `<symbol>`），使用 16×16 / 32×32 像素网格的 `<rect>` 形状与 `shape-rendering="crispEdges"`、`fill="currentColor"`，通过 `<use href="#...">` 复用：
+- **Decision**: 在 `index.html` 内放置一个内联 SVG sprite（`aria-hidden="true"` 的 `<svg>` 定义 `<symbol>`），使用 16×16 / 32×32 像素网格的 `<rect>` 形状与 `shape-rendering="crispEdges"`；单色图标用 `fill="currentColor"`，多层灰阶像素头像（CR-002）仅使用 D-02 灰阶令牌，通过 `<use href="#...">` 复用：
   - `#px-gorilla`（Hero 大头像 + 导航品牌小图标，像素大猩猩头像/连帽程序员轮廓）
   - `#px-banana`（技能等级 1–5 刻度图标）
   - `#px-cloud`（筋斗云彩蛋图标）
   - `#px-staff`（可选装饰金箍棒分隔线/信条前缀）
-  - 外加 `favicon.svg`：独立文件，仅用 `#0a0a0a` 与 `#f7f7f7` 的像素大猩猩头（16×16 grid）。
+  - 外加 `favicon.svg`：独立文件，16×16 像素网格的多灰阶大猩猩头（CR-002；仅使用灰阶令牌 `#0a0a0a`/`#2e2e2e`/`#8a8a8a`/`#c7c7c7`/`#f7f7f7`/`#ffffff`，全部 R=G=B）。
   - 不使用任何彩色 Emoji（含 🦍🍌☁ 等）；不引入位图 PNG/JPG。
 - **Rationale**: 内联 SVG 用 `currentColor` 自动继承灰度令牌、可无损缩放、体积小、可被验证脚本静态检查颜色；`role="img"` + `aria-label` 可为角色图提供英文替代文本，装饰图标统一 `aria-hidden="true" focusable="false"`。
 - **Alternatives considered**:

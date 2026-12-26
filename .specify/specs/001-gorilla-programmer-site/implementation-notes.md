@@ -2,7 +2,7 @@
 
 | 字段 | 内容 |
 |------|------|
-| 阶段 | 阶段 7：Implement（`speckit.implement`，T001–T037，含 CR-001 MDPro 推荐块） |
+| 阶段 | 阶段 7：Implement（`speckit.implement`，T001–T038，含 CR-001 MDPro 推荐块与 CR-002 头像重绘） |
 | 日期 | 2026-12-26 |
 | Feature | `001-gorilla-programmer-site`（Blue Monkey — Programmer Wukong 单页站点） |
 | 门控 | **GATE-6：✅ 已通过（负责人 2026-12-26 回复“确认”；SC-011 线上发布已于 2026-12-26 上线并复测通过）** |
@@ -51,7 +51,7 @@
 | T027 | ✅ | US4 本地验证：真实浏览器 E1/E2/E3（count 1/6/72）、回顶、live=polite、刷新重置、reduced-motion 即时跳转+台词、无 JS 原生锚点/导航可见、控制台 0 错误、Node 23 项行为测试全通过；**5 人可发现性测试（≥3/5）待 GATE-6 人工执行** |
 | T028 | ✅ | `scripts/verify-site.py`（Python 标准库；Windows UTF-8 输出安全）：V1–V9 最终 **92 项断言全部 PASS**（含 UTF-8/ID/标题层级/锚点/唯一 MDPro 外链例外/纯英文/禁用词清单/灰度/预算/内容 hooks/MDPro 推荐块/元数据/云朵初始态/App 静态约束）；`py_compile` 通过；退出码 0（CR-001 后由 87 项扩充至 92 项） |
 | T029 | ✅ | `README.md` 更新：虚构角色定位、本地预览命令、`verify-site.py` 验证、文件地图、GitHub Pages 发布步骤、内容编辑流程（先改 content-spec 再改 index 并复验）、SDD 治理链接 |
-| T030 | ✅ | 端到端验收证据记录于本文件 §3–§4：最终静态验证 92/92 PASS；Node 行为测试 23/23 PASS；真实 Chrome (CDP) 28/28 项浏览器检查 PASS；核心资源 45,956 bytes ≤ 307,200（300 KiB）；外域请求 0；控制台错误 0；**人工测试项（SC-001/SC-007/SC-010/SC-012/SC-011 上线）已在 §4 明确列出并待 GATE-6 负责人确认** |
+| T030 | ✅ | 端到端验收证据记录于本文件 §3–§4：最终静态验证 92/92 PASS；Node 行为测试 23/23 PASS；真实 Chrome (CDP) 28/28 项浏览器检查 PASS；核心资源 48,343 bytes ≤ 307,200（300 KiB）；外域请求 0；控制台错误 0；**人工测试项（SC-001/SC-007/SC-010/SC-012/SC-011 上线）已在 §4 明确列出并待 GATE-6 负责人确认** |
 | T031 | ✅ | 内容一致性核对：对 `content-spec.md` 关键文案 84 条断言 0 缺失（段落/技能/项目/信条/栖息地/页脚/元数据逐字匹配）；`python -m py_compile scripts/verify-site.py`、`node --check app.js` 通过；清理未用 CSS 变量（`--border-decor`）与 `scripts/__pycache__`；无占位/旧教程/第三方 IP 词残留；`python scripts/verify-site.py` 复跑 87/87 PASS |
 | T032 | ✅ | 更新门控跟踪 `.specify/assess/README.md`（GATE-5 ✅、GATE-6 ⏳ 待人工验收）与本文件；未执行 git commit/push、未修改 GitHub 仓库设置；实现阶段结束并停在 GATE-6 |
 | T033 | ✅ | CR-001 文档回写：宪法 v1.0.0→v1.1.0（MINOR 单条 MDPro 外链例外）、`spec.md` 新增 FR-023/SC-013/US2 场景 8/MDPro Promo 实体、`plan.md`/`research.md` D-11/`data-model.md` §2.11 `MdproPromo`/`contracts/ui-contract.md` §2.4/`content-spec.md` §7.2/`quickstart.md` V2+§4.2+§6 |
@@ -59,13 +59,14 @@
 | T035 | ✅ | `style.css` 新增 `.mdpro-promo` 像素卡片样式（直角硬边、6px 硬偏移阴影、灰度令牌、窄屏换行 `.mdpro-promo__link`、hint 可读、≥44×44、focus/hover 可见、forced-colors 边框适配）；未使用模糊阴影/渐变/圆角 |
 | T036 | ✅ | `scripts/verify-site.py` 扩展至 92 项断言：唯一外部 `<a>` 为 MDPro 且属性精确、`index.html` 仅 3 处允许 URL、URL 外链例外、`[data-mdpro-promo]` 唯一且在 `#manifesto` 内、文案/标题/链接可访问名/Works+Habitat 零链接断言；`README.md` 同步更新（说明唯一 MDPro 外链、推荐块、验证范围） |
 | T037 | ✅ | CR-001 复验：`verify-site.py` 92/92 PASS；`py_compile`、`node --check app.js`、Node 行为测试 23/23 PASS；真实 Chrome CDP 28/28 PASS（含 Manifesto 推荐块存在/文案/唯一外链属性/≥44×44/点击前外域请求 0/五档视口无横向滚动/控制台 0 错误）；`content-spec` 原 84 条文案断言 0 缺失；记录本文件 §3.4/§4 SC-013；未提交/未部署 |
+| T038 | ✅ | CR-002 头像重绘：重设计 `#px-gorilla`（`index.html`）与 `favicon.svg` 为多灰阶 16×16 像素大猩猩脸（灰毛 `#8a8a8a`、厚白眉脊 `#f7f7f7`、深色面部 `#2e2e2e`、宽浅灰口鼻 `#c7c7c7`、宽鼻翼/嘴/眼 `#0a0a0a`、对称白色眼神光 `#ffffff`，保留 `crispEdges` 整数网格）；同步 `contracts/ui-contract.md`/`research.md` D-02/D-03 灰阶令牌与 `scripts/verify-site.py` V4 favicon 允许色板；重跑验证 `verify-site.py` **92/92 PASS**（核心资源 **48,343 bytes**）、Chrome CDP **28/28 PASS**（五档视口/外链/菜单/云朵/推荐块/控制台 0 错误）、桌面与 favicon 截图目视确认为可辨识大猩猩脸；已提交并推送上线 |
 
 ## 3. 自动化与浏览器验证摘要
 
 ### 3.1 静态验证（`python scripts/verify-site.py`）
 
 - 结果：**92 / 92 PASS，0 FAIL**，退出码 **0**
-- 核心四文件体积：**45,956 bytes / 307,200 bytes（300 KiB）**（约 15.0% 预算）
+- 核心四文件体积：**48,343 bytes / 307,200 bytes（300 KiB）**（约 15.0% 预算）
   - `index.html`、`style.css`、`app.js`、`favicon.svg` 均 UTF-8 无 BOM
 - V1 结构/锚点：必需 19 个 ID（含 `mdpro-title`）齐全且唯一；唯一 h1 + 5 h2 + 8 h3 有序标题；地标 header/main/nav(Primary)/footer 齐全；6 节均有有效 `aria-labelledby`；skip link 指向 `#main-content`；6 导航链接标签/锚点与 content-spec 一致；全站唯一外部 `<a>` 为 MDPro 链接；全部站内 `<a>` 锚点可解析
 - V2 外链唯一例外（CR-001）：无表单控件/无邮箱；样式/脚本/图标均为本地；`index.html` 仅 3 处允许 URL（canonical、og:url、`https://github.com/bluewukong/MDPro`）；MDPro 链接 `target="_blank"`、`rel` 含 `noopener`+`noreferrer`；`favicon.svg` 仅 SVG xmlns URL；CSS/JS 零 URL
@@ -125,7 +126,7 @@
 
 - [x] `verify-site.py`：92/92 PASS（静态断言：结构/锚点/唯一 MDPro 外链/纯英文/灰度/预算/内容 hooks/元数据/MDPro 块/云朵初始态）
 - [x] 宪法 **v1.1.0** 修订确认（CR-001：全站唯一 owner 批准 MDPro 外链窄例外；Sync Impact Report 注释已按治理要求移除，版本行保留 v1.1.0）
-- [x] 自动化与真实浏览器检查：Node 行为测试 23/23 PASS；Chrome CDP 28/28 PASS；核心资源 45,956 bytes ≤ 307,200 bytes（300 KiB）；外域运行时请求 0；控制台/异常错误 0
+- [x] 自动化与真实浏览器检查：Node 行为测试 23/23 PASS；Chrome CDP 28/28 PASS；核心资源 48,343 bytes ≤ 307,200 bytes（300 KiB）；外域运行时请求 0；控制台/异常错误 0
 - [x] SC-013 MDPro 推荐块与唯一外链验收通过（Manifesto 内趣味英文文案、链接 URL/`target="_blank"`/`rel="noopener noreferrer"`/新标签提示、点击前外域请求 0、其余区域零外链）
 - [x] 人工验收项（SC-001 首访 5 人测试、SC-004 渲染灰度/像素风抽查、SC-005 200% 缩放、SC-006 Lighthouse/axe + 屏幕阅读器巡检、SC-007 四项审计 ≥90、SC-010 云朵发现率测试、SC-012 维护者计时）：负责人于 2026-12-26 回复 **“确认”**，接受本阶段交付并关闭 GATE-6（注：具体分数/人数未写入本记录，如需留档可由负责人后续补充）
 - [x] SC-011 线上发布：✅ 已通过（2026-12-26 发布复测）：仓库 Public + `main` 分支推送后 Pages 自动启用；`https://bluewukong.github.io/` 返回 HTTP 200，标题/H1 为新站内容、MDPro 外链存在、旧教程与旧锚点 0 次、CSS/JS/favicon 均 200
@@ -144,7 +145,7 @@
 | `.gitignore` | 新增 | Python 缓存/OS 临时文件忽略（implement 前置要求） |
 | `scripts/verify-site.py` | 新增/更新 | 零依赖静态验证脚本（最终 92 项断言，含 CR-001 唯一外链与 MDPro 推荐块检查） |
 | `README.md` | 重写/更新 | 新站点说明/预览/验证/发布/编辑流程；CR-001 唯一 MDPro 外链说明 |
-| `.specify/specs/001-gorilla-programmer-site/tasks.md` | 更新 | 37 个任务（T001–T037）全部标记 `[X]`（含 §Phase 8 CR-001） |
+| `.specify/specs/001-gorilla-programmer-site/tasks.md` | 更新 | 38 个任务（T001–T038）全部标记 `[X]`（含 Phase 8 CR-001、Phase 9 CR-002） |
 | `.specify/specs/001-gorilla-programmer-site/content-spec.md` | 修正 | §9.1 示例与公式对齐（Round 3） |
 | `.specify/specs/001-gorilla-programmer-site/contracts/ui-contract.md` | 修正 | 标题层级 1 h1 + 5 h2；同步 Round 2 修订 |
 | `.specify/specs/001-gorilla-programmer-site/quickstart.md` | 修正 | §4.5 标题层级、样本量等 Round 2 修订 |
@@ -152,6 +153,19 @@
 | `.specify/specs/001-gorilla-programmer-site/analysis.md` | 更新 | Round 3 新发现修复记录 |
 | `.specify/specs/001-gorilla-programmer-site/implementation-notes.md` | 新增 | 本验收证据文件 |
 | `.specify/assess/README.md` | 更新 | 门控：GATE-5 ✅、GATE-6 ⏳、变更记录（含 CR-001） |
+
+### CR-002 追加变更（2026-12-26，owner 请求：重绘更像大猩猩的头像）
+
+| 文件 | 动作 | 说明 |
+|------|------|------|
+| `index.html` | 更新 | `#px-gorilla` symbol 改为 16×16 多灰阶像素大猩猩头（约 70 个 rect，`crispEdges`，全部灰度令牌） |
+| `favicon.svg` | 更新 | 与 `#px-gorilla` 同款多灰阶大猩猩头（仅使用 `#0a0a0a`/`#2e2e2e`/`#8a8a8a`/`#c7c7c7`/`#f7f7f7`/`#ffffff`） |
+| `scripts/verify-site.py` | 更新 | V4 favicon 允许色板校验扩展为上述 6 个灰度令牌；其余 92 项断言不变 |
+| `.specify/specs/001-gorilla-programmer-site/research.md` | 更新 | D-02 新增 `--gray-550: #8a8a8a` 插画灰阶；D-03 说明多层灰阶像素头像/favicon 色板 |
+| `.specify/specs/001-gorilla-programmer-site/contracts/ui-contract.md` | 更新 | 图标/favicon 与色彩契约改为灰阶多色调令牌 |
+| `.specify/specs/001-gorilla-programmer-site/tasks.md` | 更新 | T005/T018 色板措辞更新；新增 Phase 9 CR-002（T038，`[X]`），总任务 38 |
+| `.specify/specs/001-gorilla-programmer-site/analysis.md` | 更新 | Round 5 CR-002 复检记录（0 未决；需求 36/36；字段 63/63；任务 38/38） |
+| `.specify/specs/001-gorilla-programmer-site/implementation-notes.md` / `.specify/assess/README.md` | 更新 | CR-002 验收证据与发布记录；核心资源更新为 48,343 bytes |
 
 ### CR-001 追加变更（2026-12-26，owner 请求：有趣地推荐 MDPro）
 
@@ -173,7 +187,7 @@
 
 ## 7. 最终结论（GATE-6 已通过）
 
-- 实现任务 T001–T037（含 CR-001 T033–T037）全部完成并标记 `[X]`；最终自动化静态验证 **92/92 PASS**、Node 行为测试 **23/23 PASS**、真实 Chrome CDP **28/28 PASS**；核心资源 **45,956 bytes**（预算 15.0%，≤307,200 bytes）；0 外域运行时请求；0 控制台错误；SC-013（MDPro 推荐块/唯一外链）通过。
+- 实现任务 T001–T038（含 CR-001 T033–T037、CR-002 T038）全部完成并标记 `[X]`；最终自动化静态验证 **92/92 PASS**、Node 行为测试 **23/23 PASS**、真实 Chrome CDP **28/28 PASS**；核心资源 **48,343 bytes**（预算 15.7%，≤307,200 bytes）；0 外域运行时请求；0 控制台错误；SC-013（MDPro 推荐块/唯一外链）通过；CR-002 多灰阶像素大猩猩头像/favicon 已重绘并经桌面截图与 favicon 渲染目视确认。
 - 宪法 v1.1.0（CR-001 唯一 MDPro 外链窄例外）已获负责人确认；Sync Impact Report 注释已按治理要求移除，版本行保留 v1.1.0。
 - 负责人于 2026-12-26 回复“确认”，**GATE-6 通过，SDD 流程（assess → specify → clarify → plan → tasks → analyze → implement）全部阶段完成**。
 - 发布结果（2026-12-26）：仓库已设为 Public，提交 `ca1c694` 已推送到 `origin/main`，GitHub Pages 自动启用；**SC-011 线上验收通过**——`https://bluewukong.github.io/` HTTPS/HTTP 200，`<title>` 与 `<h1>` 为新站内容，`Trae Solo` 与旧锚点 0 次，`style.css`/`app.js`/`favicon.svg` 均 200，MDPro 推荐链接线上可见。

@@ -15,7 +15,7 @@
 | 页面 | `index.html`（仓库根） | UTF-8，唯一入口；无旧教程残留 |
 | 样式 | `style.css`（仓库根，相对引用 `./style.css`） | 单文件；`:root` 设计令牌；仅灰度色值 |
 | 脚本 | `app.js`（仓库根，`<script src="app.js" defer></script>`） | 原生 JS，无依赖；渐进增强；无网络/存储 API |
-| 图标 | `favicon.svg`（仓库根） | 仅 `#0a0a0a` 与 `#f7f7f7`；`<link rel="icon" href="favicon.svg" type="image/svg+xml">` |
+| 图标 | `favicon.svg`（仓库根） | 多灰阶像素大猩猩头，仅使用灰阶令牌（`#0a0a0a`/`#2e2e2e`/`#8a8a8a`/`#c7c7c7`/`#f7f7f7`/`#ffffff`，R=G=B）；`<link rel="icon" href="favicon.svg" type="image/svg+xml">` |
 | Jekyll 跳过 | `.nojekyll`（仓库根） | 空文件 |
 | 验证脚本 | `scripts/verify-site.py` | Python 3 标准库；无第三方依赖；退出码 0/1 |
 | 文档 | `README.md`（仓库根） | 更新为新站点说明、本地预览与发布说明 |
@@ -177,7 +177,7 @@
 | 键盘 | 所有交互元素可 Tab 到达；skip link、菜单、导航、CTA、MDPro 外链、筋斗云均可操作；无键盘陷阱 |
 | 动效 | `@media (prefers-reduced-motion: reduce)` 下禁用平滑滚动/过渡/关键帧动画 |
 | 强制颜色 | `@media (forced-colors: active)` 下边框/焦点使用系统色仍可辨识（如 `ButtonText`/`Highlight`/`CanvasText`）或至少可见轮廓 |
-| 色彩 | 仅灰度令牌（R=G=B）；不得使用彩色命名色/彩色 Emoji；图标用 `currentColor`；`#737373` 及更暗值不得用于正文文本 |
+| 色彩 | 仅灰度令牌（R=G=B）；不得使用彩色命名色/彩色 Emoji；单色图标用 `currentColor`，多层灰阶像素头像与 favicon 仅使用灰阶令牌（`#0a0a0a`/`#2e2e2e`/`#8a8a8a`/`#c7c7c7`/`#f7f7f7`/`#ffffff`）；`#737373` 及更暗值不得用于正文文本 |
 | 像素风基线（可检查） | 内联 SVG 像素图形 MUST 使用整数网格 `<rect>` 与 `shape-rendering="crispEdges"`；面板/按钮/徽章 MUST 使用直角或硬边边框（`border-radius: 0` 或无圆角）；仅允许硬边偏移阴影（如 `box-shadow: 4px 4px 0`），MUST NOT 使用模糊阴影或平滑渐变；标题/UI 使用系统等宽字体栈；`favicon.svg` 使用 16×16 像素网格 + `shape-rendering="crispEdges"` |
 | 目标尺寸 | 按钮、导航链接、CTA、MDPro 外链、筋斗云等可交互元素 ≥ 44×44 逻辑像素 |
 | 响应式 | 320/375/768/1280/1440 逻辑像素宽度无横向滚动、无内容截断；200% 文本缩放不破版；`overflow-wrap: anywhere` 处理长词 |

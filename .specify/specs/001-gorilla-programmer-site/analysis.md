@@ -194,6 +194,8 @@
 - **Severity Breakdown**: CRITICAL 0 · HIGH 0 · MEDIUM 0 · LOW 0
 - **Verification**: `verify-site.py` 92/92 PASS；Chrome CDP 28/28 PASS；SC-013 通过；唯一外部 `<a>` 为 MDPro（target/rel/新标签提示正确），其余零外链、零外域运行时请求。
 
+**Round 5（CR-002，2026-12-26，owner 请求：重绘更像大猩猩的头像）**：将 `#px-gorilla` 与 `favicon.svg` 重设计为 16×16 多灰阶像素大猩猩脸（灰毛/白眉脊/深色面罩/浅灰宽口鼻/宽鼻翼与嘴/对称眼神光），仅使用新增/既有灰阶令牌（R=G=B），保持 `crispEdges` 整数网格与零外部资源；同步 `research.md` D-02/D-03、`contracts/ui-contract.md` 色板、`tasks.md` T005/T018+Phase 9 T038、`verify-site.py` V4 favicon 色板校验（`#0a0a0a`/`#2e2e2e`/`#8a8a8a`/`#c7c7c7`/`#f7f7f7`/`#ffffff`）。复检结果：0 CRITICAL/HIGH/MEDIUM/LOW；需求 36/36、受限字段 63/63、任务 **38/38** 合法；`verify-site.py` **92/92 PASS**（核心资源 **48,343 bytes**）；Chrome CDP **28/28 PASS**；目视确认头像更符合大猩猩特征；已提交并推送上线。
+
 ---
 
 ## Next Actions
