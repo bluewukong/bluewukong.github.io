@@ -5,7 +5,7 @@
 | 阶段 | 阶段 7：Implement（`speckit.implement`，T001–T037，含 CR-001 MDPro 推荐块） |
 | 日期 | 2026-12-26 |
 | Feature | `001-gorilla-programmer-site`（Blue Monkey — Programmer Wukong 单页站点） |
-| 门控 | **GATE-6：✅ 已通过（负责人 2026-12-26 回复“确认”；功能验收关闭，SC-011 线上发布仍为 blocked 运营遗留项）** |
+| 门控 | **GATE-6：✅ 已通过（负责人 2026-12-26 回复“确认”；SC-011 线上发布已于 2026-12-26 上线并复测通过）** |
 | 执行范围 | 按 `tasks.md` Phase 1 → Phase 7 顺序执行；无 `.specify/extensions.yml` 扩展 hooks（按规程跳过） |
 
 ## 1. 实现前检查
@@ -44,7 +44,7 @@
 | T020 | ✅ | 可访问性标记审计/修复：单 h1、5 h2+h3 有序层级、各 section `aria-labelledby` 有效、skip link、语义地标、图标 `aria-hidden="true" focusable="false"`、品牌/菜单按钮/头像英文无障碍名、live region `role=status aria-live=polite` |
 | T021 | ✅ | `style.css` 响应式/像素风基线/无障碍细化：320/375/768/1280/1440 零横向滚动、200% 缩放容错（流式字体/换行/无固定像素宽）、长词 `overflow-wrap:anywhere`、reduced-motion 禁动画/平滑滚动、forced-colors 边框/焦点、44×44 目标、focus-visible 对比、crispEdges/直角硬边/无模糊阴影渐变/无圆角 |
 | T022 | ✅ | US3 本地验证：元数据/ favicon 检查通过；真实浏览器可访问性结构、对比度（body/intro/muted ≥4.5，实际令牌 ≥7:1）、五档视口、无 JS、控制台错误 0、SC-004 静态+渲染截图目视检查通过；**Lighthouse 分数与 axe/屏幕阅读器人工审计未在本环境运行（待 GATE-6，见 §4）** |
-| T023 | ✅ | 线上探测（`curl -I https://bluewukong.github.io/` = **HTTP 404**；GitHub API 仓库信息 = HTTP 404）→ 按任务约定将 **SC-011 记为 blocked（原因：仓库未公开/Pages 未启用，需负责人操作）** |
+| T023 | ✅ | 当时线上探测（`curl -I https://bluewukong.github.io/` = HTTP 404；GitHub API 仓库 = 404）→ SC-011 记 blocked；**后续 2026-12-26 负责人将仓库设为 Public 并执行发布（git commit `ca1c694` + push），Pages 自动启用，SC-011 复测通过（见 §4）** |
 | T024 | ✅ | `index.html` Footer `#footer`：版权文案、唯一 `#cloud-egg`（`<a href="#home" aria-label="Ride the Somersault Cloud back to top (easter egg)">` + `#px-cloud` + "Somersault Cloud ↑"）、`Somersaults: <span id="cloud-count">0</span>`、空 `p#cloud-quip[role=status][aria-live=polite]` |
 | T025 | ✅ | `app.js` 筋斗云行为：`pickQuip(count)` 按 72→10→5→1→`(count-2)%4` 轮换；点击 `preventDefault`、内存 `count++`、更新计数/台词（保留至下次触发/刷新，无自动隐藏）、回顶部（reduced-motion 即时否则平滑）、可选 `history.replaceState` 清 hash；无 Cookie/Storage/网络；顶部/连点稳定；Node 行为测试 23/23 通过 |
 | T026 | ✅ | `style.css` Footer/云朵样式：居中布局、>=44×44 云朵链接、hover/focus 可见、`#cloud-quip` 预留 `min-height:1.5em`、`tabular-nums` 计数、无无限动画、reduced-motion 安全 |
@@ -117,7 +117,7 @@
 | SC-008 资源 ≤307,200 bytes / 0 外域请求 | ✅ 通过（自动化+浏览器） | 实测 44,557 bytes；Network 仅本地四文件，外域 0 |
 | SC-009 无 JS/0 控制台错误 | ✅ 通过（真实浏览器） | 禁用 JS：内容/导航可用；启用 JS：console/exception 0；Node 测试无持久化 |
 | SC-010 彩蛋行为/发现率 | 行为 ✅；发现率 ⏳ 待人工 | 浏览器验证 E1/E2/E3/重置/reduced-motion/无 JS 锚点均通过；**5 人 2 分钟发现率 ≥3/5 需负责人 GATE-6 执行记录** |
-| SC-011 线上 HTTPS 200 | ⛔ **BLOCKED** | `curl.exe -I https://bluewukong.github.io/` = HTTP 404；GitHub API 仓库 = 404（未公开/Pages 未启用）。需负责人：仓库设为 Public 或确认套餐支持私有 Pages → Settings → Pages → Deploy from branch `main` / `/ (root)` → 复测 200/标题/旧教程 0；未完成前按规范记 blocked 而非通过 |
+| SC-011 线上 HTTPS 200 | ✅ 通过（2026-12-26 发布复测） | 仓库已设为 Public（`private=false`，`default_branch=main`），提交 `ca1c694` 推送至 `origin/main` 后 GitHub Pages 自动启用；实测 `curl.exe -I https://bluewukong.github.io/` → **HTTP/1.1 200 OK**（Server: GitHub.com，text/html）；首页 HTML（27,875 chars）含 `<title>Blue Monkey — Programmer Wukong | Gorilla Programmer</title>`、`<h1 id="home-title">Blue Monkey</h1>`、`https://github.com/bluewukong/MDPro`；`Trae Solo` 与旧锚点 ID 出现 0 次；`/style.css`(200 text/css)、`/app.js`(200 application/javascript)、`/favicon.svg`(200 image/svg+xml) 均可达 |
 | SC-012 维护者 ≤10 分钟改卡片 | ⏳ 方法论就绪，待人工计时 | 单页 HTML + `content-spec.md` + `verify-site.py` 流程已文档化于 README；负责人可在 GATE-6 按 README 实际计时（建议修改一张项目卡文本→复跑 `python scripts/verify-site.py`）；未代填人工计时结果 |
 | SC-013 MDPro 推荐块 | ✅ 通过（自动化 + 真实浏览器） | 静态 92/92 中 MDPro 断言全 PASS + CDP 28/28：推荐块在 Manifesto 内可见、英文趣味文案精确、唯一外链 URL/`target=_blank`/`rel=noopener noreferrer`/新标签提示/≥44×44、点击前外域请求 0、其余区域零外链 |
 
@@ -128,9 +128,9 @@
 - [x] 自动化与真实浏览器检查：Node 行为测试 23/23 PASS；Chrome CDP 28/28 PASS；核心资源 45,956 bytes ≤ 307,200 bytes（300 KiB）；外域运行时请求 0；控制台/异常错误 0
 - [x] SC-013 MDPro 推荐块与唯一外链验收通过（Manifesto 内趣味英文文案、链接 URL/`target="_blank"`/`rel="noopener noreferrer"`/新标签提示、点击前外域请求 0、其余区域零外链）
 - [x] 人工验收项（SC-001 首访 5 人测试、SC-004 渲染灰度/像素风抽查、SC-005 200% 缩放、SC-006 Lighthouse/axe + 屏幕阅读器巡检、SC-007 四项审计 ≥90、SC-010 云朵发现率测试、SC-012 维护者计时）：负责人于 2026-12-26 回复 **“确认”**，接受本阶段交付并关闭 GATE-6（注：具体分数/人数未写入本记录，如需留档可由负责人后续补充）
-- [ ] SC-011 线上发布：仍为 **blocked**（`https://bluewukong.github.io/` HTTP 404；仓库未公开/Pages 未启用）；待负责人公开仓库并在 Settings → Pages 启用 `main` / `(root)` 后按 `quickstart.md` §5 复测
+- [x] SC-011 线上发布：✅ 已通过（2026-12-26 发布复测）：仓库 Public + `main` 分支推送后 Pages 自动启用；`https://bluewukong.github.io/` 返回 HTTP 200，标题/H1 为新站内容、MDPro 外链存在、旧教程与旧锚点 0 次、CSS/JS/favicon 均 200
 - 负责人结论：**[x] 通过并关闭 GATE-6**
-- 遗留运营事项（需负责人决定后执行）：GitHub Pages 发布（SC-011）、`git commit` / `git push`（实现阶段未提交，工作区改动均保留待提交）
+- 发布记录：提交 `ca1c694`（`feat: launch Blue Monkey profile site with SDD artifacts and MDPro recommendation`）已推送到 `origin/main`；线上站点 <https://bluewukong.github.io/> 可直接访问
 
 ## 6. 文件变更清单（本次实现）
 
@@ -176,6 +176,5 @@
 - 实现任务 T001–T037（含 CR-001 T033–T037）全部完成并标记 `[X]`；最终自动化静态验证 **92/92 PASS**、Node 行为测试 **23/23 PASS**、真实 Chrome CDP **28/28 PASS**；核心资源 **45,956 bytes**（预算 15.0%，≤307,200 bytes）；0 外域运行时请求；0 控制台错误；SC-013（MDPro 推荐块/唯一外链）通过。
 - 宪法 v1.1.0（CR-001 唯一 MDPro 外链窄例外）已获负责人确认；Sync Impact Report 注释已按治理要求移除，版本行保留 v1.1.0。
 - 负责人于 2026-12-26 回复“确认”，**GATE-6 通过，SDD 流程（assess → specify → clarify → plan → tasks → analyze → implement）全部阶段完成**。
-- 遗留运营事项（不阻塞功能关闭，待负责人决定后操作）：
-  1. **SC-011 线上发布（blocked）**：仓库设为 Public（或确认套餐支持私有 Pages）→ Settings → Pages → Deploy from a branch `main` / `(root)` → 按 `quickstart.md` §5 验证 HTTPS 200/标题/旧教程 0。
-  2. **版本控制**：实现改动尚未 `git commit` / `git push`（`.specify/`、`.opencode/`、站点文件均保留在工作区）；是否需要我协助整理提交由负责人指示。
+- 发布结果（2026-12-26）：仓库已设为 Public，提交 `ca1c694` 已推送到 `origin/main`，GitHub Pages 自动启用；**SC-011 线上验收通过**——`https://bluewukong.github.io/` HTTPS/HTTP 200，`<title>` 与 `<h1>` 为新站内容，`Trae Solo` 与旧锚点 0 次，`style.css`/`app.js`/`favicon.svg` 均 200，MDPro 推荐链接线上可见。
+- SDD 流程（assess → specify → clarify → plan → tasks → analyze → implement）与发布全部完成，无遗留阻塞项。
